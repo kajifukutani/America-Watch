@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from awpe.articles import ArticleError, JST, digest, read_submission, verify_public
 from awpe.buffer import Buffer, BufferError, read_policies, retry_after
-from awpe.engine import Engine, Ledger, git, initial_ledger, initialize, jst_date, post_text, write_json
+from awpe.engine import Engine, Ledger, git, initial_ledger, initialize, jst_date, post_text, stage_publication, write_json
 
 
 CONFIG = json.loads(Path("awpe/config.json").read_text(encoding="utf-8"))
@@ -92,6 +92,16 @@ class EngineTest(unittest.TestCase):
         self.engine.run()
         self.engine.buffer.send.assert_called_once()
         self.assertEqual(self.ledger.data["articles"][PATH]["status"], "sent")
+
+    def test_recovers_after_main_push_before_ledger_update(self):
+        _, content = submission(self.queue)
+        self.assertEqual(self.engine.admissions(2), [PATH])
+        stage_publication(self.root, [(ROW, content)])
+        before = git(self.root, "rev-parse", "HEAD")
+        self.engine.run()
+        self.assertEqual(git(self.root, "rev-parse", "HEAD"), before)
+        self.assertEqual(self.ledger.data["articles"][PATH]["status"], "sent")
+        self.engine.buffer.send.assert_called_once()
 
     def test_public_lag_requests_build_and_blocks_buffer(self):
         submission(self.queue)

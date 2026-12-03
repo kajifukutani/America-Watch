@@ -442,6 +442,10 @@ def main():
         state = Path(temporary) / "ledger"
         queue = Path(temporary) / "queue"
         try:
+            if os.environ.get("AWPE_MODE") == "check-pages":
+                request_pages_build()
+                alert("Pages build request accepted; check the deployment result", "notice")
+                return
             if os.environ.get("AWPE_MODE") == "initialize":
                 initialize(root, state, config)
                 return
@@ -462,7 +466,7 @@ if __name__ == "__main__":
     try:
         main()
     except (RuntimeError, KeyError, ValueError, TypeError, OSError) as exc:
-        reason = str(exc) if type(exc) is RuntimeError else type(exc).__name__
+        reason = str(exc) if isinstance(exc, (RuntimeError, ArticleError)) else type(exc).__name__
         if not re.fullmatch(r"[A-Za-z0-9_]+", reason):
             reason = type(exc).__name__
         alert(f"AWPE NO-GO ({reason})", "error")

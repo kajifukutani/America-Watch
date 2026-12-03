@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'initialize creates the empty ledger; run processes the queue'
+        description: 'initialize creates the ledger; check-pages requests a Pages build; run processes the queue'
         type: choice
-        options: [run, initialize]
+        options: [run, initialize, check-pages]
         default: run
 permissions: {}
 jobs:

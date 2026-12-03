@@ -86,7 +86,7 @@ class Buffer:
                         )) or "(unrecognized)")
                     else:
                         for value in response.headers.get_all("RateLimit", []):
-                            print("RateLimit syntax:", re.sub(r"[^;,="]", "?", value)[:150])
+                            print('RateLimit syntax:', re.sub(r'[^;,="]', '?', value)[:150])
                 self.observe(policies)
                 result = json.load(response)
         except HTTPError as error:
