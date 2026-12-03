@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-03T06:18:20.665276+00:00",
+  "checked_at": "2026-12-03T06:27:03.139530+00:00",
   "coverage": {
     "status": "DEGRADED",
     "succeeded": 9,
@@ -20,22 +20,22 @@
       "status": "ok",
       "endpoint": "https://vault.fbi.gov/recently-added",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "CIA Reading Room": {
       "status": "ok",
       "endpoint": "https://www.cia.gov/readingroom/",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "National Archives": {
       "status": "ok",
       "endpoint": "https://www.archives.gov/press/press-releases",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "Oversight.gov": {
       "status": "error",
@@ -61,8 +61,8 @@
       "prior_errors": [
         "https://www.sec.gov/newsroom/press-releases: HTTP Error 403: Forbidden"
       ],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "HHS": {
       "status": "error",
@@ -88,8 +88,8 @@
       "prior_errors": [
         "https://www.gao.gov/reports-testimonies: HTTP Error 403: Forbidden"
       ],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "DOJ": {
       "status": "ok",
@@ -98,29 +98,29 @@
         "https://www.justice.gov/news: no government links extracted",
         "https://www.justice.gov/opa/press-release/rss: HTTP Error 404: Not Found"
       ],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "Federal Register": {
       "status": "ok",
       "endpoint": "https://www.federalregister.gov/api/v1/documents.json?per_page=100&order=newest",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "House Oversight": {
       "status": "ok",
       "endpoint": "https://oversight.house.gov/",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     },
     "White House": {
       "status": "ok",
       "endpoint": "https://www.whitehouse.gov/briefings-statements/",
       "prior_errors": [],
-      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
-      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+      "previous_success_at": "2026-12-03T06:18:20.665276+00:00",
+      "last_success_at": "2026-12-03T06:27:03.139530+00:00"
     }
   }
 }
