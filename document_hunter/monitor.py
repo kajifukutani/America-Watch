@@ -1,3 +1,4 @@
+import http.client
 import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -74,25 +75,64 @@ def record_links(state, name, endpoint, links, now):
             seen[url]["last_seen"]=now
     return baseline, added
 
+def summarize_coverage(sources):
+    failed = [name for name, result in sources.items() if result["status"] == "error"]
+    total = len(sources)
+    succeeded = total - len(failed)
+    status = "FAIL"
+    if succeeded:
+        status = "DEGRADED" if failed else "OK"
+    return {
+        "status": status,
+        "succeeded": succeeded,
+        "failed": len(failed),
+        "total": total,
+        "success_percent": round(100 * succeeded / total, 2) if total else 0,
+        "follow_up_sources": failed,
+    }
+
+
 def run():
     path=pathlib.Path("document_hunter/state.json")
     state=json.loads(path.read_text()) if path.exists() else {}
     report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":{}}
-    for name,url in SOURCES.items():
-        try:
-            errors=[]
-            for endpoint in [url]+FALLBACKS.get(name,[]):
-                try:
-                    links=scan(endpoint)
-                    break
-                except Exception as e:
-                    errors.append(f"{endpoint}: {e}")
-            else:
-                raise ValueError("; ".join(errors))
-            baseline, added=record_links(state,name,endpoint,links,report["checked_at"])
-            report["sources"][name]={"status":"baseline" if baseline else "ok","endpoint":endpoint,"prior_errors":errors,"link_count":len(links),"new_links":added,"document_candidates":[x for x in added if urllib.parse.urlsplit(x).path.lower().endswith((".pdf",".zip",".xlsx",".docx"))]}
-        except Exception as e:
-            report["sources"][name]={"status":"error","error":str(e)}
+    for name, url in SOURCES.items():
+        previous_success = max(
+            (record["last_seen"]
+             for records in state.get(name, {}).get("endpoints", {}).values()
+             for record in records.values()),
+            default=None,
+        )
+        errors = []
+        for endpoint in [url] + FALLBACKS.get(name, []):
+            try:
+                links = scan(endpoint)
+                break
+            except (OSError, ValueError, ET.ParseError, http.client.HTTPException) as exc:
+                errors.append(f"{endpoint}: {exc}")
+        else:
+            report["sources"][name] = {
+                "status": "error",
+                "error": "; ".join(errors),
+                "previous_success_at": previous_success,
+                "last_success_at": previous_success,
+            }
+            continue
+        baseline, added = record_links(state, name, endpoint, links, report["checked_at"])
+        report["sources"][name] = {
+            "status": "baseline" if baseline else "ok",
+            "endpoint": endpoint,
+            "prior_errors": errors,
+            "previous_success_at": previous_success,
+            "last_success_at": report["checked_at"],
+            "link_count": len(links),
+            "new_links": added,
+            "document_candidates": [
+                url for url in added
+                if urllib.parse.urlsplit(url).path.lower().endswith((".pdf", ".zip", ".xlsx", ".docx"))
+            ],
+        }
+    report["coverage"] = summarize_coverage(report["sources"])
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp")
     temp.write_text(json.dumps(state,indent=2,ensure_ascii=False))

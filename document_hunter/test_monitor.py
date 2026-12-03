@@ -1,5 +1,5 @@
 import unittest
-from monitor import record_links
+from monitor import record_links, summarize_coverage
 
 class HistoryTests(unittest.TestCase):
     def test_baseline_and_reappearance(self):
@@ -30,10 +30,34 @@ class HistoryTests(unittest.TestCase):
                 state={}
                 record_links(state,"A","https://example.gov/",["https://example.gov/a.pdf"],"1")
                 p.write_text(json.dumps(state))
-                with patch.object(monitor,"SOURCES",{"A":"https://example.gov/"}), patch.object(monitor,"scan",side_effect=OSError("offline")), patch("builtins.print"):
+                with patch.object(monitor,"SOURCES",{"A":"https://example.gov/"}), patch.object(monitor,"scan",side_effect=OSError("offline")), patch("builtins.print") as output:
                     monitor.run()
                 self.assertEqual(json.loads(p.read_text()),state)
+                report = json.loads(output.call_args.args[0])
+                self.assertEqual(report["sources"]["A"]["last_success_at"], "1")
+                self.assertIn("offline", report["sources"]["A"]["error"])
+                self.assertEqual(report["coverage"]["status"], "FAIL")
             finally:
                 os.chdir(old)
+
+class CoverageTests(unittest.TestCase):
+    def test_partial_coverage(self):
+        coverage = summarize_coverage({
+            "A": {"status": "baseline"},
+            "B": {"status": "ok"},
+            "C": {"status": "error"},
+        })
+        self.assertEqual(coverage, {
+            "status": "DEGRADED",
+            "succeeded": 2,
+            "failed": 1,
+            "total": 3,
+            "success_percent": 66.67,
+            "follow_up_sources": ["C"],
+        })
+
+    def test_full_coverage(self):
+        self.assertEqual(summarize_coverage({"A": {"status": "ok"}})["status"], "OK")
+
 
 if __name__=="__main__": unittest.main()

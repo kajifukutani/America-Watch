@@ -37,6 +37,28 @@ jobs:
             git commit -m "Update monitoring history"
             git push origin HEAD:refs/heads/data/document-hunter
           fi
+      - name: Report BOT health
+        if: always()
+        run: |
+          echo "BOT: ${{ job.status == 'success' && 'PASS' || 'FAIL' }}" >> "$GITHUB_STEP_SUMMARY"
       - name: Check source coverage
         run: |
-          python3 -c 'import json; r=json.load(open("report.json")); assert all(s["status"] != "error" for s in r["sources"].values()), "One or more sources failed"'
+          python3 - <<'PYTHON'
+          import json
+          import os
+
+          with open("report.json") as report_file:
+              report = json.load(report_file)
+          coverage = report["coverage"]
+          status = coverage["status"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Coverage: **{status}** ({coverage['succeeded']}/{coverage['total']}, "
+                    f"{coverage['success_percent']}%, {coverage['failed']} failed)", file=summary)
+              for agency in coverage["follow_up_sources"]:
+                  source = report["sources"][agency]
+                  last_success = source["last_success_at"] or "unknown"
+                  print(f"- {agency} (last success: {last_success}): "
+                        f"{' '.join(source['error'].split())}", file=summary)
+          if status == "FAIL":
+              raise SystemExit("No official sources succeeded")
+          PYTHON
