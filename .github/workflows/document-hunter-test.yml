@@ -1,0 +1,19 @@
+name: Document Hunter smoke test
+on:
+  push:
+    branches: [dev/document-hunter]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax and scan official sources
+        run: |
+          python3 -m py_compile document_hunter/monitor.py
+          python3 document_hunter/monitor.py > report.json
+          cat report.json
+          python3 -c 'import json; r=json.load(open("report.json")); assert all(s["status"] != "error" for s in r["sources"].values()), "One or more sources failed"'
