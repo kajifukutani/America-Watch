@@ -267,6 +267,29 @@ class DocumentHashTests(unittest.TestCase):
             self.assertEqual(state["A"]["document_hashes"][a]["sha256"], "updated")
 
 
+class CDCSourceTests(unittest.TestCase):
+    def test_mmwr_only_tracks_reports_and_deduplicates_campaign_links(self):
+        from unittest.mock import MagicMock, patch
+        from monitor import CDC_MMWR_URL
+
+        root = "https://www.cdc.gov"
+        path = "/mmwr/volumes/75/wr/mm7546a1.htm"
+        response = MagicMock()
+        response.url = CDC_MMWR_URL
+        response.headers.get_content_charset.return_value = "utf-8"
+        response.read.return_value = f"""<a href="{path}?s_cid=one">Report title</a>
+            <a href="{path}?s_cid=two">Same report</a>
+            <a href="/mmwr/volumes/75/wr/index.html">Volume list</a>
+            <a href="https://example.gov{path}">External agency</a>""".encode()
+        with patch("urllib.request.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value = response
+            links, entries = scan(CDC_MMWR_URL)
+        self.assertEqual(links, [root + path])
+        self.assertEqual(entries[root + path], {
+            "title": "Report title", "published_at": None, "is_report": True,
+        })
+
+
 class CoverageTests(unittest.TestCase):
     def test_partial_coverage(self):
         coverage = summarize_coverage({
