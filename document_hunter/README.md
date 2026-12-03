@@ -6,7 +6,20 @@ The development smoke test on `dev/document-hunter` restores and persists `docum
 
 RSS and Atom scans use item links. RSS, Atom, and supported JSON results can include titles and source publication dates for newly discovered entries. Missing publication dates are reported as null.
 
-The smoke test runs on development pushes. Hourly scheduling, downloads of documents, article publication, and social posting are outside the smoke test.
+## Running in GitHub Actions
+
+Development pushes to `dev/document-hunter` run the monitor. Once this workflow
+is present on the default branch (`main`), GitHub Actions schedules scans each
+hour at minute 17 UTC. Scheduled scans use the default branch's code. Manual
+dispatch accepts either `main` or `dev/document-hunter` after GitHub enables the
+workflow on the default branch. Scheduled runs are best effort and GitHub may
+delay or skip executions.
+
+All runs share the same concurrency group and update
+`data/document-hunter:document_hunter/state.json` using a regular, non-forced
+push. This job uses the repository workflow token with `contents: write` for
+that push. This permission is repository-wide. The workflow scans public
+sources and stores monitoring history.
 
 HTML scans drop same-page links and ordinary links within semantic navigation and
 footer elements. File extensions, document media types, and download attributes

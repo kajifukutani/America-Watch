@@ -1,16 +1,23 @@
-name: Document Hunter smoke test
+name: Document Hunter
 on:
   push:
     branches: [dev/document-hunter]
   workflow_dispatch:
-permissions:
-  contents: write
+  schedule:
+    # Avoid the heavier load at the start of the hour.
+    - cron: '17 * * * *'
 concurrency:
   group: document-hunter-history
   cancel-in-progress: false
 jobs:
-  smoke:
-    if: github.ref == 'refs/heads/dev/document-hunter'
+  monitor:
+    if: >-
+      (github.ref == 'refs/heads/dev/document-hunter' &&
+       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+      (github.ref == 'refs/heads/main' &&
+       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'))
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
