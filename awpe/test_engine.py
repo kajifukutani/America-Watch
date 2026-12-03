@@ -18,7 +18,7 @@ PATH = f"news/{SLUG}.html"
 BASE = CONFIG["base_url"]
 SOURCE = "https://example.org/official"
 ROW = {"date": "2026-12-04", "category": "経済", "path": PATH, "title": "記事見出し", "summary": "記事要旨"}
-QUOTA = {"1000-in-30days": {"remaining": 700, "reset": 30000}}
+QUOTA = {"1000-in-30days": {"remaining": 700, "reset": 30000, "30_day": True}}
 
 
 def submission(queue, slug=SLUG, **changes):
@@ -201,7 +201,7 @@ class EngineTest(unittest.TestCase):
         with self.assertRaisesRegex(BufferError, "buffer_local_30d_limit"):
             self.engine.reserve_request()
         record = {}
-        self.engine.observe_quota({"1000-in-30days": {"remaining": 50, "reset": 60}})
+        self.engine.observe_quota({"1000-in-30days": {"remaining": 50, "reset": 60, "30_day": True}})
         self.engine.dispatch(record)
         self.engine.buffer.send.assert_not_called()
 
@@ -239,6 +239,12 @@ class BufferTest(unittest.TestCase):
         headers.add_header("Retry-After", "120")
         self.assertEqual(read_policies(headers)["1000-in-30days"]["remaining"], 900)
         self.assertEqual(retry_after(headers), 120)
+
+    def test_quota_window_is_matched_by_policy_duration(self):
+        headers = Message()
+        headers["RateLimit"] = '"monthly-free"; r=900; t=1000'
+        headers["RateLimit-Policy"] = '"monthly-free"; q=1000; w=2592000'
+        self.assertTrue(read_policies(headers)["monthly-free"]["30_day"])
 
     def test_mutation_error_message_is_not_exposed(self):
         buffer = Buffer(CONFIG, "test-key", Mock(), Mock())

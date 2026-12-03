@@ -9,6 +9,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ENDPOINT = "https://api.buffer.com"
 POLICY = re.compile(r'"([^"]+)"\s*;\s*r=(\d+)\s*;\s*t=(\d+)')
+POLICY_WINDOW = re.compile(r'"([^"]+)"[^,]*?;\s*w=(\d+)')
+LONG_WINDOW = re.compile(r"(?:^|[^\d])30[\s_-]*(?:d|day|days)(?:$|[^a-z])", re.IGNORECASE)
+THIRTY_DAYS = 30 * 86400
+
 CHANNEL = """
 query Channel($org: OrganizationId!) {
   account { organizations { id } }
@@ -52,8 +56,16 @@ def retry_after(headers):
 
 
 def read_policies(headers):
+    durations = {
+        name: int(seconds)
+        for name, seconds in POLICY_WINDOW.findall(",".join(headers.get_all("RateLimit-Policy", [])))
+    }
     return {
-        name: {"remaining": int(remaining), "reset": int(reset)}
+        name: {
+            "remaining": int(remaining),
+            "reset": int(reset),
+            "30_day": durations.get(name) == THIRTY_DAYS or bool(LONG_WINDOW.search(name)),
+        }
         for name, remaining, reset in POLICY.findall(",".join(headers.get_all("RateLimit", [])))
     }
 
@@ -80,13 +92,12 @@ class Buffer:
                     names = sorted({name.lower() for name in response.headers.keys()
                                     if re.fullmatch(r"(?:x-)?rate-?limit(?:-[a-z-]+)?", name.lower())})
                     print("Quota header names:", ", ".join(names) or "(none)")
-                    if policies:
-                        print("Parsed quota windows:", ", ".join(sorted(
-                            label for label in policies if re.fullmatch(r"\d+-in-\d+(min|hour|day)s?", label)
-                        )) or "(unrecognized)")
-                    else:
-                        for value in response.headers.get_all("RateLimit", []):
-                            print('RateLimit syntax:', re.sub(r'[^;,="]', '?', value)[:150])
+                    print("Parsed quota policies:", len(policies))
+                    print("Policy window seconds:", ", ".join(
+                        seconds for _, seconds in POLICY_WINDOW.findall(
+                            ",".join(response.headers.get_all("RateLimit-Policy", []))
+                        )
+                    ) or "(none)")
                 self.observe(policies)
                 result = json.load(response)
         except HTTPError as error:

@@ -14,10 +14,11 @@ def main():
     client.quota_diagnostics = True
     try:
         client.check_channel()
+        policies.clear()
         page = client.history(int(time.time()) - 86400)
         if not isinstance(page.get("edges"), list) or "hasNextPage" not in page.get("pageInfo", {}):
             raise BufferError("buffer_history_shape")
-        if not any("30day" in name for name in policies):
+        if not any(policy["30_day"] for policy in policies.values()):
             raise BufferError("buffer_30d_header_missing")
     except (BufferError, TypeError, KeyError) as error:
         reason = str(error) if isinstance(error, BufferError) else type(error).__name__

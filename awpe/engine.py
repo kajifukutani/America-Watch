@@ -181,13 +181,17 @@ class Engine:
     def observe_quota(self, policies):
         now = self.now()
         self.data["policies"] = {
-            name: {"remaining": item["remaining"], "until": now + item["reset"]}
+            name: {"remaining": item["remaining"], "until": now + item["reset"], "30_day": item["30_day"]}
             for name, item in policies.items()
         }
         pauses = [
-            item["until"] for name, item in self.data["policies"].items()
-            if item["remaining"] <= (self.config["shared_quota_reserve"] if "30day" in name else 2)
+            item["until"] for item in self.data["policies"].values()
+            if item["remaining"] <= (self.config["shared_quota_reserve"] if item["30_day"] else 2)
         ]
+        if not any(item["30_day"] for item in self.data["policies"].values()):
+            pauses.append(now + DAY)
+            self.data["last_buffer_error"] = {"reason": "buffer_30d_header_missing", "at": now}
+            alert("Buffer dispatch HOLD (30-day shared quota header unavailable)")
         if pauses:
             self.data["api_pause_until"] = max(pauses)
         self.ledger.save()
@@ -358,7 +362,7 @@ class Engine:
     def dispatch(self, record):
         now = self.now()
         policies = self.data.get("policies", {})
-        long_window = [policy for name, policy in policies.items() if "30day" in name]
+        long_window = [policy for policy in policies.values() if policy["30_day"]]
         if not long_window or min(item["remaining"] for item in long_window) <= self.config["shared_quota_reserve"]:
             alert("Buffer dispatch HOLD (shared quota unavailable or reserved)")
             return
