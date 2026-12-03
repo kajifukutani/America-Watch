@@ -11,10 +11,23 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - name: Restore previous test history
+        uses: actions/cache/restore@v4
+        with:
+          path: document_hunter/state.json
+          key: document-hunter-test-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: document-hunter-test-v2-
       - name: Check syntax and scan official sources
         run: |
           python3 -m unittest discover -s document_hunter -p "test_*.py"
           python3 -m py_compile document_hunter/monitor.py
           python3 document_hunter/monitor.py > report.json
           cat report.json
+      - name: Save test history
+        uses: actions/cache/save@v4
+        with:
+          path: document_hunter/state.json
+          key: document-hunter-test-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Check source coverage
+        run: |
           python3 -c 'import json; r=json.load(open("report.json")); assert all(s["status"] != "error" for s in r["sources"].values()), "One or more sources failed"'
