@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-03T06:18:20.665276+00:00",
+  "coverage": {
+    "status": "DEGRADED",
+    "succeeded": 9,
+    "failed": 6,
+    "total": 15,
+    "success_percent": 60.0,
+    "follow_up_sources": [
+      "Oversight.gov",
+      "USASpending",
+      "Congress.gov",
+      "HHS",
+      "State Department",
+      "USAID"
+    ]
+  },
+  "sources": {
+    "FBI Vault": {
+      "status": "ok",
+      "endpoint": "https://vault.fbi.gov/recently-added",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "CIA Reading Room": {
+      "status": "ok",
+      "endpoint": "https://www.cia.gov/readingroom/",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "National Archives": {
+      "status": "ok",
+      "endpoint": "https://www.archives.gov/press/press-releases",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "Oversight.gov": {
+      "status": "error",
+      "error": "https://www.oversight.gov/reports: HTTP Error 406: Not Acceptable; https://www.oversight.gov/rss.xml: HTTP Error 406: Not Acceptable",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "USASpending": {
+      "status": "error",
+      "error": "https://www.usaspending.gov/: no government links extracted",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "Congress.gov": {
+      "status": "error",
+      "error": "https://www.congress.gov/: HTTP Error 403: Forbidden",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "SEC": {
+      "status": "ok",
+      "endpoint": "https://www.sec.gov/news/pressreleases.rss",
+      "prior_errors": [
+        "https://www.sec.gov/newsroom/press-releases: HTTP Error 403: Forbidden"
+      ],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "HHS": {
+      "status": "error",
+      "error": "https://www.hhs.gov/press-room/index.html: HTTP Error 403: Forbidden; https://www.hhs.gov/rss/news.xml: HTTP Error 403: Forbidden",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "State Department": {
+      "status": "error",
+      "error": "https://www.state.gov/press-releases/: HTTP Error 403: Forbidden; https://www.state.gov/rss-feed/press-releases/feed/: HTTP Error 403: Forbidden",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "USAID": {
+      "status": "error",
+      "error": "https://www.usaid.gov/: HTTP Error 403: Forbidden",
+      "previous_success_at": null,
+      "last_success_at": null
+    },
+    "GAO": {
+      "status": "ok",
+      "endpoint": "https://www.gao.gov/rss/reports.xml",
+      "prior_errors": [
+        "https://www.gao.gov/reports-testimonies: HTTP Error 403: Forbidden"
+      ],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "DOJ": {
+      "status": "ok",
+      "endpoint": "https://www.justice.gov/api/v1/press_releases.json",
+      "prior_errors": [
+        "https://www.justice.gov/news: no government links extracted",
+        "https://www.justice.gov/opa/press-release/rss: HTTP Error 404: Not Found"
+      ],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "Federal Register": {
+      "status": "ok",
+      "endpoint": "https://www.federalregister.gov/api/v1/documents.json?per_page=100&order=newest",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "House Oversight": {
+      "status": "ok",
+      "endpoint": "https://oversight.house.gov/",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    },
+    "White House": {
+      "status": "ok",
+      "endpoint": "https://www.whitehouse.gov/briefings-statements/",
+      "prior_errors": [],
+      "previous_success_at": "2026-12-03T06:14:02.475038+00:00",
+      "last_success_at": "2026-12-03T06:18:20.665276+00:00"
+    }
+  }
+}
