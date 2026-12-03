@@ -76,3 +76,6 @@ sources outside the scheduled scope separately from acquisition failures.
 CDC monitoring uses the current MMWR publication page. Only report article
 links are tracked. The site’s `s_cid` campaign parameter is ignored for those
 links, and the publication date is left unknown until the source is checked.
+
+If the CDC site cannot be fetched, the scan uses the National Library of
+Medicine’s PubMed index for MMWR. Indexing may lag CDC publication.
