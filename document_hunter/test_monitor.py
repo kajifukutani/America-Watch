@@ -290,6 +290,29 @@ class CDCSourceTests(unittest.TestCase):
         })
 
 
+class UAPSourceTests(unittest.TestCase):
+    def test_uap_collection_tracks_canonical_catalog_record_ids(self):
+        from unittest.mock import MagicMock, patch
+        from monitor import NARA_UAP_URL
+
+        response = MagicMock()
+        response.url = NARA_UAP_URL
+        response.headers.get_content_charset.return_value = "utf-8"
+        response.read.return_value = b"""<a href="https://catalog.archives.gov/id/493468575/?q=uap">
+          National Archives Identifier: 493468575</a>
+          <a href="https://catalog.archives.gov/id/493468575#overview">UAP record title</a>
+          <a href="/research/topics/uaps/faqs">Collection FAQ</a>
+          <a href="https://example.gov/id/493468576">Other site</a>"""
+        with patch("urllib.request.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value = response
+            links, entries = scan(NARA_UAP_URL)
+        url = "https://catalog.archives.gov/id/493468575"
+        self.assertEqual(links, [url])
+        self.assertEqual(entries[url], {
+            "title": "UAP record title", "published_at": None, "is_report": True,
+        })
+
+
 class CoverageTests(unittest.TestCase):
     def test_partial_coverage(self):
         coverage = summarize_coverage({

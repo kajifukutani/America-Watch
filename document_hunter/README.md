@@ -68,7 +68,7 @@ Use the persisted document IDs to reconcile candidates. Write-back from ChatGPT
 and editorial publication are outside this handoff.
 
 The scheduled workflow uses `--primary-only` to scan ten
-sources: White House, House Oversight, GAO, DOJ, Federal Register, FBI Vault,
+agencies: White House, House Oversight, GAO, DOJ, Federal Register, FBI Vault,
 CIA Reading Room, National Archives, SEC, and CDC. The other endpoints remain
 available for development scans without the option. The coverage snapshot lists
 sources outside the scheduled scope separately from acquisition failures.
@@ -79,3 +79,9 @@ links, and the publication date is left unknown until the source is checked.
 
 If the CDC site cannot be fetched, the scan uses the National Library of
 Medicine’s PubMed index for MMWR. Indexing may lag CDC publication.
+
+The National Archives’ UAP Record Group 615 page is a separate acquisition
+source within the same agency. It tracks catalog identifiers listed by the
+collection. The initial scan establishes a baseline of existing identifiers.
+A new listing is a review candidate, and the catalog date and underlying
+record must be checked before treating it as a new official release.
