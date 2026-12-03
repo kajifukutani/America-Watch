@@ -1,0 +1,52 @@
+import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
+from html.parser import HTMLParser
+
+SOURCES = {
+ "USAID":"https://www.usaid.gov/",
+ "GAO":"https://www.gao.gov/reports-testimonies",
+ "DOJ":"https://www.justice.gov/news",
+ "House Oversight":"https://oversight.house.gov/",
+ "White House":"https://www.whitehouse.gov/briefings-statements/",
+}
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links=set()
+    def handle_starttag(self, tag, attrs):
+        if tag=="a":
+            href=dict(attrs).get("href")
+            if href: self.links.add(href)
+
+def scan(url):
+    req=urllib.request.Request(url,headers={"User-Agent":"AmericaWatchDocumentHunter/0.1 (public document monitoring)"})
+    with urllib.request.urlopen(req,timeout=30) as r:
+        body=r.read(8_000_001)
+        if len(body)>8_000_000: raise ValueError("response exceeds limit")
+        parser=Links()
+        parser.feed(body.decode(r.headers.get_content_charset() or "utf-8",errors="replace"))
+        links=set()
+        for href in parser.links:
+            link=urllib.parse.urldefrag(urllib.parse.urljoin(r.url,href))[0]
+            p=urllib.parse.urlsplit(link)
+            if p.scheme=="https" and p.hostname and (p.hostname.endswith(".gov") or p.hostname=="gov"):
+                links.add(link)
+        if not links: raise ValueError("no government links extracted")
+        return sorted(links)
+
+def run():
+    path=pathlib.Path("document_hunter/state.json")
+    state=json.loads(path.read_text()) if path.exists() else {}
+    report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":{}}
+    for name,url in SOURCES.items():
+        try:
+            links=scan(url)
+            old=state.get(name)
+            added=sorted(set(links)-set(old)) if old is not None else []
+            report["sources"][name]={"status":"baseline" if old is None else "ok","link_count":len(links),"new_links":added,"document_candidates":[x for x in added if urllib.parse.urlsplit(x).path.lower().endswith((".pdf",".zip",".xlsx",".docx"))]}
+            state[name]=links
+        except Exception as e:
+            report["sources"][name]={"status":"error","error":str(e)}
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(state,indent=2,ensure_ascii=False))
+    print(json.dumps(report,indent=2,ensure_ascii=False))
+if __name__=="__main__": run()
