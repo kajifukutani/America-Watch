@@ -64,6 +64,7 @@ class Buffer:
         self.key = key
         self.reserve = reserve
         self.observe = observe
+        self.quota_diagnostics = False
 
     def call(self, query, variables):
         if not self.key:
@@ -74,7 +75,19 @@ class Buffer:
         })
         try:
             with build_opener(NoRedirect()).open(request, timeout=25) as response:
-                self.observe(read_policies(response.headers))
+                policies = read_policies(response.headers)
+                if self.quota_diagnostics:
+                    names = sorted({name.lower() for name in response.headers.keys()
+                                    if re.fullmatch(r"(?:x-)?rate-?limit(?:-[a-z-]+)?", name.lower())})
+                    print("Quota header names:", ", ".join(names) or "(none)")
+                    if policies:
+                        print("Parsed quota windows:", ", ".join(sorted(
+                            label for label in policies if re.fullmatch(r"\d+-in-\d+(min|hour|day)s?", label)
+                        )) or "(unrecognized)")
+                    else:
+                        for value in response.headers.get_all("RateLimit", []):
+                            print("RateLimit syntax:", re.sub(r"[^;,="]", "?", value)[:150])
+                self.observe(policies)
                 result = json.load(response)
         except HTTPError as error:
             self.observe(read_policies(error.headers))

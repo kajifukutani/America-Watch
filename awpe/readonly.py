@@ -11,6 +11,7 @@ def main():
     config = json.loads(Path("awpe/config.json").read_text(encoding="utf-8"))
     policies = {}
     client = Buffer(config, os.environ.get("BUFFER_API_KEY"), lambda: None, policies.update)
+    client.quota_diagnostics = True
     try:
         client.check_channel()
         page = client.history(int(time.time()) - 86400)
