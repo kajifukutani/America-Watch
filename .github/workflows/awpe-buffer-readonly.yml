@@ -1,0 +1,43 @@
+name: AWPE Buffer read-only connection test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/awpe-buffer-readonly.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify Buffer authentication and target channel
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          key = os.environ.get("BUFFER_API_KEY", "")
+          if not key:
+              raise SystemExit("FAIL: BUFFER_API_KEY missing")
+          org = "6ae3fba347bc90ca6897ba59"
+          channel = "6ae4cb712f1f5ed64822a8af"
+          query = 'query { account { organizations { id } } channels(input: { organizationId: "' + org + '" }) { id name service } }'
+          req = urllib.request.Request("https://api.buffer.com", data=json.dumps({"query":query}).encode(), headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  result = json.load(response)
+          except urllib.error.HTTPError as e:
+              raise SystemExit("FAIL: HTTP "+str(e.code))
+          except urllib.error.URLError:
+              raise SystemExit("FAIL: network error")
+          if result.get("errors"):
+              raise SystemExit("FAIL: GraphQL query rejected; check schema or permissions")
+          data = result.get("data") or {}
+          if not any(x["id"] == org for x in data["account"]["organizations"]):
+              raise SystemExit("FAIL: target organization not found")
+          if not any(x["id"] == channel and x["service"].lower() == "twitter" and x["name"].lstrip("@").lower() == "watch_americajp" for x in data["channels"]):
+              raise SystemExit("FAIL: target X channel not found")
+          print("PASS: authentication, organization and target X channel verified; no mutation executed")
+          PY
