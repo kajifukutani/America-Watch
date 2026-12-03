@@ -58,6 +58,22 @@ def scan(url):
         if not links: raise ValueError("no government links extracted")
         return sorted(links)
 
+def record_links(state, name, endpoint, links, now):
+    # Keep history even when a link disappears from a rolling feed.
+    source=state.setdefault(name, {"endpoints": {}})
+    endpoints=source["endpoints"]
+    baseline=endpoint not in endpoints
+    seen=endpoints.setdefault(endpoint,{})
+    known={url for records in endpoints.values() for url in records}
+    added=[]
+    for url in sorted(set(links)):
+        if url not in seen:
+            seen[url]={"first_seen":now,"last_seen":now}
+            if not baseline and url not in known: added.append(url)
+        else:
+            seen[url]["last_seen"]=now
+    return baseline, added
+
 def run():
     path=pathlib.Path("document_hunter/state.json")
     state=json.loads(path.read_text()) if path.exists() else {}
@@ -73,13 +89,13 @@ def run():
                     errors.append(f"{endpoint}: {e}")
             else:
                 raise ValueError("; ".join(errors))
-            old=state.get(name)
-            added=sorted(set(links)-set(old)) if old is not None else []
-            report["sources"][name]={"status":"baseline" if old is None else "ok","endpoint":endpoint,"prior_errors":errors,"link_count":len(links),"new_links":added,"document_candidates":[x for x in added if urllib.parse.urlsplit(x).path.lower().endswith((".pdf",".zip",".xlsx",".docx"))]}
-            state[name]=links
+            baseline, added=record_links(state,name,endpoint,links,report["checked_at"])
+            report["sources"][name]={"status":"baseline" if baseline else "ok","endpoint":endpoint,"prior_errors":errors,"link_count":len(links),"new_links":added,"document_candidates":[x for x in added if urllib.parse.urlsplit(x).path.lower().endswith((".pdf",".zip",".xlsx",".docx"))]}
         except Exception as e:
             report["sources"][name]={"status":"error","error":str(e)}
     path.parent.mkdir(parents=True,exist_ok=True)
-    path.write_text(json.dumps(state,indent=2,ensure_ascii=False))
+    temp=path.with_suffix(".tmp")
+    temp.write_text(json.dumps(state,indent=2,ensure_ascii=False))
+    temp.replace(path)
     print(json.dumps(report,indent=2,ensure_ascii=False))
 if __name__=="__main__": run()
