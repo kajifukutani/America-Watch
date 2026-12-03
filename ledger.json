@@ -1,6 +1,22 @@
 {
   "version": 1,
-  "articles": {},
+  "articles": {
+    "news/2026-12-04-shingle-springs-land-transfer.html": {
+      "row": {
+        "date": "2026-12-04",
+        "category": "政治・選挙・司法",
+        "path": "news/2026-12-04-shingle-springs-land-transfer.html",
+        "title": "米加州の連邦用地265エーカー、ミウォク先住民のため信託へ",
+        "summary": "トランプ米大統領が土地移管法に署名した。内務長官に対し、成立から180日以内にカリフォルニア州の2区画を部族のための連邦信託地にするよう求める。"
+      },
+      "story": "shingle-springs-land-transfer-hr2302",
+      "sha256": "a0c0ab7d7bacdb6ec5126be48a1746908a3c3f26eeda7f8f015648d880889f6b",
+      "text": "米加州の連邦用地265エーカー、ミウォク先住民のため信託へ\n\n詳細・出典はこちら👇\nhttps://kajifukutani.github.io/America-Watch/news/2026-12-04-shingle-springs-land-transfer.html",
+      "status": "staged",
+      "updated": 1796338322,
+      "next_check": 0
+    }
+  },
   "requests": [],
   "attempts": [],
   "queue_errors": {}
