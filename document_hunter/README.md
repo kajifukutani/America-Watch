@@ -85,3 +85,10 @@ source within the same agency. It tracks catalog identifiers listed by the
 collection. The initial scan establishes a baseline of existing identifiers.
 A new listing is a review candidate, and the catalog date and underlying
 record must be checked before treating it as a new official release.
+
+Epstein-related monitoring checks the Justice Department’s public disclosures
+index and the House Oversight Committee’s public search results. It records
+collection links, official release and report pages, and public congressional
+correspondence. It does not crawl the individual files in the disclosure sets.
+A newly observed index entry can be an addition of older material; verify
+publication dates and provenance before reporting it as a new release.

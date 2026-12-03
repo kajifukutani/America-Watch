@@ -6,6 +6,8 @@ import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+DOJ_EPSTEIN_URL = "https://www.justice.gov/epstein/doj-disclosures"
+HOUSE_EPSTEIN_URL = "https://oversight.house.gov/?s=Epstein"
 NARA_UAP_URL = "https://www.archives.gov/research/topics/uaps/rg-615"
 
 CDC_MMWR_URL = "https://www.cdc.gov/mmwr/"
@@ -22,8 +24,10 @@ PRIMARY_SOURCES = {
  "SEC":"https://www.sec.gov/newsroom/press-releases",
  "GAO":"https://www.gao.gov/reports-testimonies",
  "DOJ":"https://www.justice.gov/news",
+ "DOJ (Epstein)":DOJ_EPSTEIN_URL,
  "Federal Register":"https://www.federalregister.gov/api/v1/documents.json?per_page=100&order=newest",
  "House Oversight":"https://oversight.house.gov/",
+ "House Oversight (Epstein)":HOUSE_EPSTEIN_URL,
  "White House":"https://www.whitehouse.gov/briefings-statements/",
 }
 
@@ -171,6 +175,32 @@ def cdc_mmwr_report_url(url):
     return urllib.parse.urlunsplit(parts._replace(query=query))
 
 
+def epstein_index_entry(source, url, title):
+    parts = urllib.parse.urlsplit(url)
+    if source == DOJ_EPSTEIN_URL and parts.netloc == "www.justice.gov":
+        collection = re.fullmatch(r"/epstein/doj-disclosures/data-set-(\d+)-files/?", parts.path)
+        if collection:
+            title = f"DOJ Epstein Library — Data Set {collection[1]}"
+        elif not (
+            (parts.path.startswith("/opa/pr/") and "epstein" in parts.path)
+            or ("letter to congress" in (title or "").lower()
+                and (re.fullmatch(r"/opa/media/\d+/dl", parts.path)
+                     or parts.path == "/letter-to-congress.pdf"))
+        ):
+            return None
+    elif source == HOUSE_EPSTEIN_URL and parts.netloc == "oversight.house.gov":
+        if not title or not re.fullmatch(r"/(?:release|report)/[^/]+/?", parts.path):
+            return None
+    else:
+        return None
+    return {
+        "url": urllib.parse.urlunsplit(parts._replace(query="")),
+        "title": title,
+        "published_at": None,
+        "is_report": True,
+    }
+
+
 def feed_items(root):
     for item in root.iter():
         if item.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
@@ -225,6 +255,11 @@ def scan(url):
         for href, title, in_navigation, is_document in parser.items:
             link = government_url(base, href)
             if not link or link == page_url:
+                continue
+            if url in (DOJ_EPSTEIN_URL, HOUSE_EPSTEIN_URL):
+                record = epstein_index_entry(url, link, title)
+                if record:
+                    items.append(record)
                 continue
             if url == NARA_UAP_URL:
                 parts = urllib.parse.urlsplit(link)
