@@ -6,7 +6,7 @@ SOURCES = {
  "USAID":"https://www.usaid.gov/",
  "GAO":"https://www.gao.gov/reports-testimonies",
  "DOJ":"https://www.justice.gov/news",
- "Federal Register":"https://www.federalregister.gov/documents/search",
+ "Federal Register":"https://www.federalregister.gov/api/v1/documents.json?per_page=100&order=newest",
  "House Oversight":"https://oversight.house.gov/",
  "White House":"https://www.whitehouse.gov/briefings-statements/",
 }
@@ -19,7 +19,7 @@ class Links(HTMLParser):
             href=dict(attrs).get("href")
             if href: self.links.add(href)
 
-FALLBACKS = {"DOJ": ["https://www.justice.gov/feeds/opa/justice-news.xml"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
+FALLBACKS = {"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
 
 def scan(url):
     req=urllib.request.Request(url,headers={"User-Agent":"AmericaWatchDocumentHunter/0.1 (public document monitoring)"})
@@ -29,6 +29,11 @@ def scan(url):
         parser=Links()
         parser.feed(body.decode(r.headers.get_content_charset() or "utf-8",errors="replace"))
         hrefs=set(parser.links)
+        if body.lstrip().startswith(b"{"):
+            data=json.loads(body)
+            for item in data.get("results", []):
+                for key in ("html_url", "pdf_url", "url"):
+                    if isinstance(item.get(key), str): hrefs.add(item[key])
         if body.lstrip().startswith((b"<?xml", b"<rss", b"<feed")):
             root=ET.fromstring(body)
             for el in root.iter():
