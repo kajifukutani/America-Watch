@@ -313,6 +313,30 @@ class UAPSourceTests(unittest.TestCase):
         })
 
 
+class EpsteinIndexTests(unittest.TestCase):
+    def test_doj_uses_public_index_links_without_individual_files(self):
+        from monitor import DOJ_EPSTEIN_URL, epstein_index_entry
+
+        dataset = DOJ_EPSTEIN_URL + "/data-set-12-files"
+        self.assertEqual(epstein_index_entry(DOJ_EPSTEIN_URL, dataset + "?ref=home", "View files"), {
+            "url": dataset,
+            "title": "DOJ Epstein Library — Data Set 12",
+            "published_at": None,
+            "is_report": True,
+        })
+        self.assertIsNone(epstein_index_entry(
+            DOJ_EPSTEIN_URL, "https://www.justice.gov/epstein/files/DataSet%201/record.pdf", "PDF"
+        ))
+
+    def test_house_search_canonicalizes_official_report_url(self):
+        from monitor import HOUSE_EPSTEIN_URL, epstein_index_entry
+
+        url = "https://oversight.house.gov/report/official-report/"
+        result = epstein_index_entry(HOUSE_EPSTEIN_URL, url + "?highlight=Epstein", "Report")
+        self.assertEqual(result["url"], url)
+        self.assertIsNone(epstein_index_entry(HOUSE_EPSTEIN_URL, "https://example.gov/report/fake", "Fake"))
+
+
 class CoverageTests(unittest.TestCase):
     def test_partial_coverage(self):
         coverage = summarize_coverage({
