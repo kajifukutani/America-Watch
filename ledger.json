@@ -12,11 +12,12 @@
       "story": "shingle-springs-land-transfer-hr2302",
       "sha256": "a0c0ab7d7bacdb6ec5126be48a1746908a3c3f26eeda7f8f015648d880889f6b",
       "text": "米加州の連邦用地265エーカー、ミウォク先住民のため信託へ\n\n詳細・出典はこちら👇\nhttps://kajifukutani.github.io/America-Watch/news/2026-12-04-shingle-springs-land-transfer.html",
-      "status": "in_flight",
-      "updated": 1796338396,
-      "next_check": 1796338396,
+      "status": "sent",
+      "updated": 1796338401,
+      "next_check": 1796338401,
       "reason": null,
-      "sent_attempt": 1796338396
+      "sent_attempt": 1796338396,
+      "buffer_id": "6b11f2de961042fe33af7151"
     }
   },
   "requests": [
