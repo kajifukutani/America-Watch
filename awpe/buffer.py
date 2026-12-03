@@ -64,7 +64,7 @@ def read_policies(headers):
         name: {
             "remaining": int(remaining),
             "reset": int(reset),
-            "30_day": durations.get(name) == THIRTY_DAYS or bool(LONG_WINDOW.search(name)),
+            "30_day": durations[name] == THIRTY_DAYS if name in durations else bool(LONG_WINDOW.search(name)),
         }
         for name, remaining, reset in POLICY.findall(",".join(headers.get_all("RateLimit", [])))
     }
@@ -76,7 +76,6 @@ class Buffer:
         self.key = key
         self.reserve = reserve
         self.observe = observe
-        self.quota_diagnostics = False
 
     def call(self, query, variables):
         if not self.key:
@@ -87,18 +86,7 @@ class Buffer:
         })
         try:
             with build_opener(NoRedirect()).open(request, timeout=25) as response:
-                policies = read_policies(response.headers)
-                if self.quota_diagnostics:
-                    names = sorted({name.lower() for name in response.headers.keys()
-                                    if re.fullmatch(r"(?:x-)?rate-?limit(?:-[a-z-]+)?", name.lower())})
-                    print("Quota header names:", ", ".join(names) or "(none)")
-                    print("Parsed quota policies:", len(policies))
-                    print("Policy window seconds:", ", ".join(
-                        seconds for _, seconds in POLICY_WINDOW.findall(
-                            ",".join(response.headers.get_all("RateLimit-Policy", []))
-                        )
-                    ) or "(none)")
-                self.observe(policies)
+                self.observe(read_policies(response.headers))
                 result = json.load(response)
         except HTTPError as error:
             self.observe(read_policies(error.headers))
