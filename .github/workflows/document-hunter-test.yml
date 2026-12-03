@@ -1,0 +1,91 @@
+name: Document Hunter
+on:
+  push:
+    branches: [dev/document-hunter]
+  workflow_dispatch:
+  schedule:
+    # Avoid the heavier load at the start of the hour.
+    - cron: '17 * * * *'
+concurrency:
+  group: document-hunter-history
+  cancel-in-progress: false
+jobs:
+  monitor:
+    if: >-
+      (github.ref == 'refs/heads/dev/document-hunter' &&
+       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')) ||
+      (github.ref == 'refs/heads/main' &&
+       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore dedicated history
+        run: |
+          git fetch origin refs/heads/data/document-hunter
+          git show FETCH_HEAD:document_hunter/state.json > document_hunter/state.json
+      - name: Check syntax and scan official sources
+        run: |
+          python3 -m unittest discover -s document_hunter -p "test_*.py"
+          python3 -m py_compile document_hunter/monitor.py
+          python3 document_hunter/monitor.py > report.json
+          cat report.json
+      - name: Prepare coverage for complementary monitoring
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("report.json").read_text())
+          fields = {"status", "endpoint", "error", "prior_errors",
+                    "previous_success_at", "last_success_at"}
+          snapshot = {
+              "checked_at": report["checked_at"],
+              "coverage": report["coverage"],
+              "sources": {
+                  name: {key: value for key, value in source.items() if key in fields}
+                  for name, source in report["sources"].items()
+              },
+          }
+          Path("coverage.json").write_text(json.dumps(snapshot, indent=2) + "\n")
+          PYTHON
+      - name: Persist dedicated history
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/hunter-data" FETCH_HEAD
+          cp document_hunter/state.json "$RUNNER_TEMP/hunter-data/document_hunter/state.json"
+          cp coverage.json "$RUNNER_TEMP/hunter-data/document_hunter/coverage.json"
+          cd "$RUNNER_TEMP/hunter-data"
+          git config user.name "document-hunter[bot]"
+          git config user.email "document-hunter[bot]@users.noreply.github.com"
+          git add document_hunter/state.json document_hunter/coverage.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update monitoring history"
+            git push origin HEAD:refs/heads/data/document-hunter
+          fi
+      - name: Report BOT health
+        if: always()
+        run: |
+          echo "BOT: ${{ job.status == 'success' && 'PASS' || 'FAIL' }}" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check source coverage
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          import os
+
+          with open("report.json") as report_file:
+              report = json.load(report_file)
+          coverage = report["coverage"]
+          status = coverage["status"]
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(f"Coverage: **{status}** ({coverage['succeeded']}/{coverage['total']}, "
+                    f"{coverage['success_percent']}%, {coverage['failed']} failed)", file=summary)
+              for agency in coverage["follow_up_sources"]:
+                  source = report["sources"][agency]
+                  last_success = source["last_success_at"] or "unknown"
+                  print(f"- {agency} (last success: {last_success}): "
+                        f"{' '.join(source['error'].split())}", file=summary)
+          if status == "FAIL":
+              raise SystemExit("No official sources succeeded")
+          PYTHON
