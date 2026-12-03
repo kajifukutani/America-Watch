@@ -4,30 +4,39 @@ on:
     branches: [dev/document-hunter]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: document-hunter-history
+  cancel-in-progress: false
 jobs:
   smoke:
+    if: github.ref == 'refs/heads/dev/document-hunter'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Restore previous test history
-        uses: actions/cache/restore@v4
-        with:
-          path: document_hunter/state.json
-          key: document-hunter-test-v2-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: document-hunter-test-v2-
+      - name: Restore dedicated history
+        run: |
+          git fetch origin refs/heads/data/document-hunter
+          git show FETCH_HEAD:document_hunter/state.json > document_hunter/state.json
       - name: Check syntax and scan official sources
         run: |
           python3 -m unittest discover -s document_hunter -p "test_*.py"
           python3 -m py_compile document_hunter/monitor.py
           python3 document_hunter/monitor.py > report.json
           cat report.json
-      - name: Save test history
-        uses: actions/cache/save@v4
-        with:
-          path: document_hunter/state.json
-          key: document-hunter-test-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Persist dedicated history
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/hunter-data" FETCH_HEAD
+          cp document_hunter/state.json "$RUNNER_TEMP/hunter-data/document_hunter/state.json"
+          cd "$RUNNER_TEMP/hunter-data"
+          git config user.name "document-hunter[bot]"
+          git config user.email "document-hunter[bot]@users.noreply.github.com"
+          git add document_hunter/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update monitoring history"
+            git push origin HEAD:refs/heads/data/document-hunter
+          fi
       - name: Check source coverage
         run: |
           python3 -c 'import json; r=json.load(open("report.json")); assert all(s["status"] != "error" for s in r["sources"].values()), "One or more sources failed"'
