@@ -1,0 +1,12 @@
+{
+  "base_url": "https://kajifukutani.github.io/America-Watch/",
+  "site_name": "America Watch",
+  "twitter_site": "@watch_americaJP",
+  "organization": "6ae3fba347bc90ca6897ba59",
+  "channel": "6ae4cb712f1f5ed64822a8af",
+  "key_expires": "2027-12-03",
+  "queue_ref": "refs/heads/awpe/queue",
+  "ledger_ref": "refs/heads/data/awpe",
+  "api_budget_30d": 800,
+  "shared_quota_reserve": 50
+}

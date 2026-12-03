@@ -1,0 +1,72 @@
+name: AWPE
+on:
+  push:
+    branches: [awpe/publishing-engine]
+  pull_request:
+    paths:
+      - 'awpe/**'
+      - '.github/workflows/awpe.yml'
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'initialize creates the empty ledger; run processes the queue'
+        type: choice
+        options: [run, initialize]
+        default: run
+permissions: {}
+jobs:
+  tests:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s awpe -p 'test_*.py' -v
+
+  buffer-readonly:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/awpe/publishing-engine'
+    needs: tests
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate Buffer target, history query and quota headers
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 -m awpe.readonly
+
+  process:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    concurrency:
+      group: awpe-production
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Process queue
+        env:
+          AWPE_MODE: ${{ inputs.mode || 'run' }}
+          AWPE_ENABLED: ${{ vars.AWPE_ENABLED }}
+          AWPE_LEGACY_DISABLED: ${{ vars.AWPE_LEGACY_DISABLED }}
+          AWPE_GITHUB_TOKEN: ${{ github.token }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python3 -m awpe.engine
