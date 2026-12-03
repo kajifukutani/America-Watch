@@ -3,6 +3,15 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 SOURCES = {
+ "FBI Vault":"https://vault.fbi.gov/recently-added",
+ "CIA Reading Room":"https://www.cia.gov/readingroom/",
+ "National Archives":"https://www.archives.gov/press/press-releases",
+ "Oversight.gov":"https://www.oversight.gov/reports",
+ "USASpending":"https://www.usaspending.gov/",
+ "Congress.gov":"https://www.congress.gov/",
+ "SEC":"https://www.sec.gov/newsroom/press-releases",
+ "HHS":"https://www.hhs.gov/press-room/index.html",
+ "State Department":"https://www.state.gov/press-releases/",
  "USAID":"https://www.usaid.gov/",
  "GAO":"https://www.gao.gov/reports-testimonies",
  "DOJ":"https://www.justice.gov/news",
