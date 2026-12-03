@@ -14,4 +14,26 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(record_links(s,"A","api",["b"],"2"),(True,[]))
         self.assertEqual(record_links(s,"A","api",["a","b","c"],"3"),(False,["c"]))
 
+    def test_failed_scan_preserves_history(self):
+        import json
+        import tempfile
+        import os
+        from pathlib import Path
+        from unittest.mock import patch
+        import monitor
+        with tempfile.TemporaryDirectory() as directory:
+            old=os.getcwd()
+            try:
+                os.chdir(directory)
+                p=Path("document_hunter/state.json")
+                p.parent.mkdir()
+                state={}
+                record_links(state,"A","https://example.gov/",["https://example.gov/a.pdf"],"1")
+                p.write_text(json.dumps(state))
+                with patch.object(monitor,"SOURCES",{"A":"https://example.gov/"}), patch.object(monitor,"scan",side_effect=OSError("offline")), patch("builtins.print"):
+                    monitor.run()
+                self.assertEqual(json.loads(p.read_text()),state)
+            finally:
+                os.chdir(old)
+
 if __name__=="__main__": unittest.main()
