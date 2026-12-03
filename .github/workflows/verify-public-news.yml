@@ -1,0 +1,47 @@
+name: Verify public news pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'news/**'
+      - 'articles.json'
+      - '.github/workflows/verify-public-news.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify public article index and HTML
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, pathlib, time, urllib.request
+          base = "https://kajifukutani.github.io/America-Watch/"
+          index = pathlib.Path("articles.json").read_bytes()
+          rows = json.loads(index)
+          paths = [r["path"] for r in rows if r["path"].startswith("news/")]
+          assert len(paths) == len(set(paths)), "duplicate news paths"
+          expected = {"articles.json": index}
+          for p in paths:
+              assert pathlib.PurePosixPath(p).parent.as_posix() == "news" and p.endswith(".html"), p
+              expected[p] = pathlib.Path(p).read_bytes()
+          for attempt in range(12):
+              try:
+                  for p, local in expected.items():
+                      req = urllib.request.Request(base+p, headers={"Cache-Control":"no-cache","User-Agent":"AmericaWatch-PublicVerifier"})
+                      with urllib.request.urlopen(req, timeout=12) as response:
+                          assert response.status == 200 and response.geturl() == base+p, p
+                          actual = response.read()
+                      assert actual == local, "public content mismatch: "+p
+                  break
+              except Exception as e:
+                  print("Attempt", attempt+1, type(e).__name__, str(e), flush=True)
+                  if attempt == 11: raise
+                  time.sleep(20)
+          for p, local in expected.items():
+              print("VERIFIED", base+p, hashlib.sha256(local).hexdigest())
+          PY
