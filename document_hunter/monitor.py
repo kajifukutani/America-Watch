@@ -31,33 +31,78 @@ class Links(HTMLParser):
 
 FALLBACKS = {"SEC": ["https://www.sec.gov/news/pressreleases.rss"], "HHS": ["https://www.hhs.gov/rss/news.xml"], "State Department": ["https://www.state.gov/rss-feed/press-releases/feed/"], "Oversight.gov": ["https://www.oversight.gov/rss.xml"],"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
 
+def government_url(base, href):
+    link = urllib.parse.urldefrag(urllib.parse.urljoin(base, href))[0]
+    parts = urllib.parse.urlsplit(link)
+    if parts.scheme == "https" and parts.hostname and parts.hostname.endswith(".gov"):
+        return link
+    return None
+
+
+def feed_items(root):
+    for item in root.iter():
+        if item.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
+            continue
+        fields = {}
+        for element in item:
+            key = element.tag.rsplit("}", 1)[-1]
+            if key == "link" and element.get("rel", "alternate") != "alternate":
+                continue
+            value = element.get("href") if key == "link" else None
+            value = value or element.text
+            if value and value.strip():
+                fields.setdefault(key, value.strip())
+        if "link" in fields:
+            yield {
+                "url": fields["link"],
+                "title": fields.get("title"),
+                "published_at": fields.get("pubDate") or fields.get("published"),
+            }
+
+
 def scan(url):
-    req=urllib.request.Request(url,headers={"User-Agent":"AmericaWatchDocumentHunter/0.1 (public document monitoring)"})
-    with urllib.request.urlopen(req,timeout=30) as r:
-        body=r.read(8_000_001)
-        if len(body)>8_000_000: raise ValueError("response exceeds limit")
-        parser=Links()
-        parser.feed(body.decode(r.headers.get_content_charset() or "utf-8",errors="replace"))
-        hrefs=set(parser.links)
-        if body.lstrip().startswith(b"{"):
-            data=json.loads(body)
-            for item in data.get("results", []):
-                for key in ("html_url", "pdf_url", "url"):
-                    if isinstance(item.get(key), str): hrefs.add(item[key])
-        if body.lstrip().startswith((b"<?xml", b"<rss", b"<feed")):
-            root=ET.fromstring(body)
-            for el in root.iter():
-                if el.tag.split("}")[-1]=="link":
-                    href=el.get("href") or el.text
-                    if href: hrefs.add(href.strip())
-        links=set()
-        for href in hrefs:
-            link=urllib.parse.urldefrag(urllib.parse.urljoin(r.url,href))[0]
-            p=urllib.parse.urlsplit(link)
-            if p.scheme=="https" and p.hostname and (p.hostname.endswith(".gov") or p.hostname=="gov"):
-                links.add(link)
-        if not links: raise ValueError("no government links extracted")
-        return sorted(links)
+    req = urllib.request.Request(
+        url, headers={"User-Agent": "AmericaWatchDocumentHunter/0.1 (public document monitoring)"}
+    )
+    with urllib.request.urlopen(req, timeout=30) as response:
+        body = response.read(8_000_001)
+        if len(body) > 8_000_000:
+            raise ValueError("response exceeds limit")
+        base = response.url
+        encoding = response.headers.get_content_charset() or "utf-8"
+
+    hrefs = set()
+    items = []
+    if body.lstrip().startswith(b"{"):
+        for item in json.loads(body).get("results", []):
+            for key in ("html_url", "pdf_url", "url"):
+                if isinstance(item.get(key), str) and item[key].strip():
+                    items.append({
+                        "url": item[key],
+                        "title": item.get("title"),
+                        "published_at": item.get("publication_date") or item.get("date"),
+                    })
+    elif body.lstrip().startswith((b"<?xml", b"<rss", b"<feed")):
+        items.extend(feed_items(ET.fromstring(body)))
+    else:
+        parser = Links()
+        parser.feed(body.decode(encoding, errors="replace"))
+        hrefs.update(parser.links)
+
+    entries = {}
+    for item in items:
+        link = government_url(base, item["url"])
+        if link:
+            entries.setdefault(link, {
+                "title": item["title"],
+                "published_at": item["published_at"],
+            })
+    links = {link for href in hrefs if (link := government_url(base, href))}
+    links.update(entries)
+    if not links:
+        raise ValueError("no government links extracted")
+    return sorted(links), entries
+
 
 def record_links(state, name, endpoint, links, now):
     # Keep history even when a link disappears from a rolling feed.
@@ -106,7 +151,7 @@ def run():
         errors = []
         for endpoint in [url] + FALLBACKS.get(name, []):
             try:
-                links = scan(endpoint)
+                links, entries = scan(endpoint)
                 break
             except (OSError, ValueError, ET.ParseError, http.client.HTTPException) as exc:
                 errors.append(f"{endpoint}: {exc}")
@@ -126,6 +171,7 @@ def run():
             "previous_success_at": previous_success,
             "last_success_at": report["checked_at"],
             "link_count": len(links),
+            "new_entry_metadata": {url: entries[url] for url in added if url in entries},
             "new_links": added,
             "document_candidates": [
                 url for url in added

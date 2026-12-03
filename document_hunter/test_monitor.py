@@ -1,5 +1,5 @@
 import unittest
-from monitor import record_links, summarize_coverage
+from monitor import record_links, scan, summarize_coverage
 
 class HistoryTests(unittest.TestCase):
     def test_baseline_and_reappearance(self):
@@ -39,6 +39,46 @@ class HistoryTests(unittest.TestCase):
                 self.assertEqual(report["coverage"]["status"], "FAIL")
             finally:
                 os.chdir(old)
+
+class StructuredSourceTests(unittest.TestCase):
+    def test_rss_uses_item_links_and_keeps_missing_publication_date_unknown(self):
+        from unittest.mock import MagicMock, patch
+
+        response = MagicMock()
+        response.url = "https://example.gov/feed"
+        response.read.return_value = b"""<rss><channel>
+            <link>https://example.gov/</link>
+            <item><title>Audit</title><link>/report.pdf#page=2</link>
+                <pubDate>Wed, 02 Dec 2026 12:30:00 GMT</pubDate></item>
+            <item><title>Notice</title><link>/notice</link></item>
+        </channel></rss>"""
+        with patch("urllib.request.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value = response
+            links, entries = scan(response.url)
+        self.assertEqual(links, ["https://example.gov/notice", "https://example.gov/report.pdf"])
+        self.assertEqual(entries["https://example.gov/report.pdf"], {
+            "title": "Audit",
+            "published_at": "Wed, 02 Dec 2026 12:30:00 GMT",
+        })
+        self.assertIsNone(entries["https://example.gov/notice"]["published_at"])
+
+
+    def test_json_keeps_document_and_landing_page_metadata(self):
+        from unittest.mock import MagicMock, patch
+
+        response = MagicMock()
+        response.url = "https://example.gov/api"
+        response.read.return_value = b"""{"results": [{
+            "html_url": "/notice", "pdf_url": "/notice.pdf",
+            "title": "Notice", "publication_date": "2026-12-02"
+        }]}"""
+        with patch("urllib.request.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value = response
+            links, entries = scan(response.url)
+        self.assertEqual(links, ["https://example.gov/notice", "https://example.gov/notice.pdf"])
+        for url in links:
+            self.assertEqual(entries[url], {"title": "Notice", "published_at": "2026-12-02"})
+
 
 class CoverageTests(unittest.TestCase):
     def test_partial_coverage(self):
