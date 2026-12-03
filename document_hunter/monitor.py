@@ -20,23 +20,75 @@ SOURCES = {
  "House Oversight":"https://oversight.house.gov/",
  "White House":"https://www.whitehouse.gov/briefings-statements/",
 }
+
+
+DOCUMENT_SUFFIXES = (".pdf", ".zip", ".xlsx", ".docx")
+DOCUMENT_MEDIA_TYPES = {
+    "application/pdf",
+    "application/zip",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+}
+NAVIGATION_TAGS = {"nav", "footer"}
+
+
+def has_document_suffix(url):
+    return urllib.parse.urlsplit(url).path.lower().endswith(DOCUMENT_SUFFIXES)
+
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.links=set()
+        self.items = []
+        self.navigation_depth = 0
+        self.anchor = None
+
     def handle_starttag(self, tag, attrs):
-        if tag=="a":
-            href=dict(attrs).get("href")
-            if href: self.links.add(href)
+        if tag in NAVIGATION_TAGS:
+            self.navigation_depth += 1
+        if tag != "a":
+            return
+        self.finish_anchor()
+        attrs = dict(attrs)
+        href = (attrs.get("href") or "").strip()
+        if href and not href.startswith("#"):
+            self.anchor = (href, attrs, self.navigation_depth > 0, [])
+
+    def handle_data(self, data):
+        if self.anchor:
+            self.anchor[3].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a":
+            self.finish_anchor()
+        if tag in NAVIGATION_TAGS:
+            self.finish_anchor()
+            self.navigation_depth = max(0, self.navigation_depth - 1)
+
+    def finish_anchor(self):
+        if not self.anchor:
+            return
+        href, attrs, in_navigation, text = self.anchor
+        self.anchor = None
+        media_type = (attrs.get("type") or "").partition(";")[0].strip().lower()
+        is_document = "download" in attrs or media_type in DOCUMENT_MEDIA_TYPES
+        self.items.append((href, " ".join("".join(text).split()) or None,
+                           in_navigation, is_document))
+
 
 FALLBACKS = {"SEC": ["https://www.sec.gov/news/pressreleases.rss"], "HHS": ["https://www.hhs.gov/rss/news.xml"], "State Department": ["https://www.state.gov/rss-feed/press-releases/feed/"], "Oversight.gov": ["https://www.oversight.gov/rss.xml"],"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
 
 def government_url(base, href):
-    link = urllib.parse.urldefrag(urllib.parse.urljoin(base, href))[0]
-    parts = urllib.parse.urlsplit(link)
-    if parts.scheme == "https" and parts.hostname and parts.hostname.endswith(".gov"):
-        return link
-    return None
+    try:
+        parts = urllib.parse.urlsplit(urllib.parse.urljoin(base, href))
+        hostname, port = parts.hostname, parts.port
+    except ValueError:
+        return None
+    if (parts.scheme != "https" or not hostname or not hostname.endswith(".gov")
+            or parts.username is not None):
+        return None
+    authority = hostname if port in (None, 443) else f"{hostname}:{port}"
+    return urllib.parse.urlunsplit(("https", authority, parts.path or "/", parts.query, ""))
 
 
 def feed_items(root):
@@ -71,7 +123,7 @@ def scan(url):
         base = response.url
         encoding = response.headers.get_content_charset() or "utf-8"
 
-    hrefs = set()
+    links = set()
     items = []
     if body.lstrip().startswith(b"{"):
         for item in json.loads(body).get("results", []):
@@ -87,17 +139,28 @@ def scan(url):
     else:
         parser = Links()
         parser.feed(body.decode(encoding, errors="replace"))
-        hrefs.update(parser.links)
+        parser.close()
+        parser.finish_anchor()
+        page_url = government_url(base, base)
+        for href, title, in_navigation, is_document in parser.items:
+            link = government_url(base, href)
+            if not link or link == page_url:
+                continue
+            is_document = is_document or has_document_suffix(link)
+            if in_navigation and not is_document:
+                continue
+            links.add(link)
+            if is_document:
+                items.append({"url": link, "title": title, "published_at": None,
+                              "is_document": True})
 
     entries = {}
     for item in items:
         link = government_url(base, item["url"])
         if link:
-            entries.setdefault(link, {
-                "title": item["title"],
-                "published_at": item["published_at"],
-            })
-    links = {link for href in hrefs if (link := government_url(base, href))}
+            metadata = {key: value for key, value in item.items() if key != "url"}
+            if link not in entries or (metadata["title"] and not entries[link]["title"]):
+                entries[link] = metadata
     links.update(entries)
     if not links:
         raise ValueError("no government links extracted")
@@ -110,14 +173,23 @@ def record_links(state, name, endpoint, links, now):
     endpoints=source["endpoints"]
     baseline=endpoint not in endpoints
     seen=endpoints.setdefault(endpoint,{})
-    known={url for records in endpoints.values() for url in records}
-    added=[]
-    for url in sorted(set(links)):
-        if url not in seen:
-            seen[url]={"first_seen":now,"last_seen":now}
-            if not baseline and url not in known: added.append(url)
+    known = {government_url("", url) or url for records in endpoints.values() for url in records}
+    aliases = {}
+    for old_url in seen:
+        aliases.setdefault(government_url("", old_url) or old_url, []).append(old_url)
+
+    added = []
+    for url in sorted({government_url("", link) or link for link in links}):
+        previous = aliases.get(url, [])
+        if previous:
+            first_seen = min(seen[old_url]["first_seen"] for old_url in previous)
+            for old_url in previous:
+                del seen[old_url]
         else:
-            seen[url]["last_seen"]=now
+            first_seen = now
+            if not baseline and url not in known:
+                added.append(url)
+        seen[url] = {"first_seen": first_seen, "last_seen": now}
     return baseline, added
 
 def summarize_coverage(sources):
@@ -175,7 +247,7 @@ def run():
             "new_links": added,
             "document_candidates": [
                 url for url in added
-                if urllib.parse.urlsplit(url).path.lower().endswith((".pdf", ".zip", ".xlsx", ".docx"))
+                if has_document_suffix(url) or entries.get(url, {}).get("is_document")
             ],
         }
     report["coverage"] = summarize_coverage(report["sources"])

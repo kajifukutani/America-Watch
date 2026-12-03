@@ -14,6 +14,26 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(record_links(s,"A","api",["b"],"2"),(True,[]))
         self.assertEqual(record_links(s,"A","api",["a","b","c"],"3"),(False,["c"]))
 
+    def test_legacy_url_aliases_keep_history_and_do_not_emit_duplicates(self):
+        endpoint = "https://example.gov/"
+        url = "https://example.gov/report?id=1"
+        state = {"A": {"endpoints": {
+            endpoint: {
+                "https://EXAMPLE.gov:443/report?id=1": {"first_seen": "1", "last_seen": "2"},
+                url: {"first_seen": "2", "last_seen": "2"},
+            },
+            "rss": {
+                "https://EXAMPLE.gov/report?id=2": {"first_seen": "1", "last_seen": "2"}
+            },
+        }}}
+        self.assertEqual(record_links(state, "A", endpoint, [
+            url, url + "#page=2", "https://example.gov/report?id=2",
+            "https://example.gov/report?id=3",
+        ], "3"), (False, ["https://example.gov/report?id=3"]))
+        seen = state["A"]["endpoints"][endpoint]
+        self.assertEqual(len(seen), 3)
+        self.assertEqual(seen[url], {"first_seen": "1", "last_seen": "3"})
+
     def test_failed_scan_preserves_history(self):
         import json
         import tempfile
@@ -78,6 +98,38 @@ class StructuredSourceTests(unittest.TestCase):
         self.assertEqual(links, ["https://example.gov/notice", "https://example.gov/notice.pdf"])
         for url in links:
             self.assertEqual(entries[url], {"title": "Notice", "published_at": "2026-12-02"})
+
+
+class HTMLSourceTests(unittest.TestCase):
+    def test_document_links_keep_labels_and_filter_navigation(self):
+        from unittest.mock import MagicMock, patch
+
+        response = MagicMock()
+        response.url = "https://example.gov/list"
+        response.headers.get_content_charset.return_value = "utf-8"
+        response.read.return_value = b"""<nav>
+          <a href="/about">About</a><a href="/guide.pdf">Guide</a>
+        </nav><main>
+          <a href="#top">Top</a><a href="/list">Listing</a>
+          <a href="https://EXAMPLE.gov:443/REPORT.PDF#page=2"><b>Annual</b> report</a>
+          <a href="/REPORT.PDF">Copy</a>
+          <a href="/file?id=8" type="application/pdf">Audit</a>
+          <a href="/files/9" download>Data</a>
+          <a href="/notice">Notice</a>
+          <a href="https://example.com/report.pdf">External</a>
+        </main><footer><a href="/contact">Contact</a></footer>"""
+        with patch("urllib.request.urlopen") as open_url:
+            open_url.return_value.__enter__.return_value = response
+            links, entries = scan(response.url)
+        base = "https://example.gov"
+        self.assertEqual(links, [base + path for path in (
+            "/REPORT.PDF", "/file?id=8", "/files/9", "/guide.pdf", "/notice",
+        )])
+        self.assertEqual(entries[base + "/REPORT.PDF"], {
+            "title": "Annual report", "published_at": None, "is_document": True,
+        })
+        self.assertTrue(entries[base + "/file?id=8"]["is_document"])
+        self.assertTrue(entries[base + "/files/9"]["is_document"])
 
 
 class CoverageTests(unittest.TestCase):

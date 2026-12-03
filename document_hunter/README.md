@@ -7,3 +7,10 @@ The development smoke test on `dev/document-hunter` restores and persists `docum
 RSS and Atom scans use item links. RSS, Atom, and supported JSON results can include titles and source publication dates for newly discovered entries. Missing publication dates are reported as null.
 
 The smoke test runs on development pushes. Hourly scheduling, downloads of documents, article publication, and social posting are outside the smoke test.
+
+HTML scans drop same-page links and ordinary links within semantic navigation and
+footer elements. File extensions, document media types, and download attributes
+identify document candidates. Candidate titles come from the link text if present.
+URL comparison ignores fragment, host case and the default HTTPS port. It
+preserves path case and query parameters. Previously recorded aliases remain
+known across an agency's endpoints and are consolidated when seen again.
