@@ -1,3 +1,4 @@
+import argparse
 import http.client
 import time
 import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
@@ -90,6 +91,60 @@ def government_url(base, href):
         return None
     authority = hostname if port in (None, 443) else f"{hostname}:{port}"
     return urllib.parse.urlunsplit(("https", authority, parts.path or "/", parts.query, ""))
+
+
+def document_id(url):
+    canonical_url = government_url("", url)
+    if canonical_url is None:
+        raise ValueError("expected an HTTPS government document URL")
+    return "url-sha256:" + hashlib.sha256(canonical_url.encode("utf-8")).hexdigest()
+
+
+def record_documents(source, agency, endpoint, urls, entries, now):
+    documents = source.setdefault("documents", {})
+    first_seen = {}
+    for observations in source["endpoints"].values():
+        for observed_url, observation in observations.items():
+            url = government_url("", observed_url)
+            if url in urls:
+                stamp = observation["first_seen"]
+                first_seen[url] = min(first_seen.get(url, stamp), stamp)
+
+    ids = {}
+    for url in sorted(urls):
+        identifier = document_id(url)
+        ids[url] = identifier
+        record = documents.setdefault(identifier, {
+            "document_id": identifier,
+            "agency": agency,
+            "document_url": url,
+            "title": None,
+            "published_at": None,
+            "document_type": None,
+            "content_hash": None,
+            "importance": None,
+            "verification_status": "unverified",
+            "publication_status": "unpublished",
+        })
+        record["source_url"] = endpoint
+        record["first_seen_at"] = min(
+            record.get("first_seen_at", now), first_seen.get(url, now)
+        )
+        record["last_seen_at"] = now
+        metadata = entries.get(url, {})
+        for field in ("title", "published_at"):
+            if metadata.get(field):
+                record[field] = metadata[field]
+        if has_document_suffix(url):
+            record["document_type"] = pathlib.PurePosixPath(
+                urllib.parse.urlsplit(url).path
+            ).suffix.lower()[1:]
+        digest = source.get("document_hashes", {}).get(url, {}).get("sha256")
+        if digest:
+            if record["content_hash"] and record["content_hash"] != digest:
+                record["verification_status"] = "unverified"
+            record["content_hash"] = digest
+    return ids
 
 
 def feed_items(root):
@@ -255,7 +310,7 @@ def check_documents(state, candidates, now):
         history = state[name].setdefault("document_hashes", {})
         record = history.setdefault(url, {})
         record["last_attempt_at"] = now
-        check = {"agency": name, "url": url}
+        check = {"agency": name, "url": url, "document_id": document_id(url)}
         try:
             current = document_hash(url)
         except (OSError, ValueError, http.client.HTTPException) as exc:
@@ -294,6 +349,7 @@ def run():
     state=json.loads(path.read_text()) if path.exists() else {}
     report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":{}}
     candidates = {}
+    observed_metadata = {}
     for name, url in SOURCES.items():
         previous_success = max(
             (record["last_seen"]
@@ -321,6 +377,7 @@ def run():
             link for link in links
             if has_document_suffix(link) or entries.get(link, {}).get("is_document")
         }
+        observed_metadata[name] = entries
         report["sources"][name] = {
             "status": "baseline" if baseline else "ok",
             "endpoint": endpoint,
@@ -333,10 +390,32 @@ def run():
             "document_candidates": [url for url in added if url in candidates[name]],
         }
     report["document_checks"] = check_documents(state, candidates, report["checked_at"])
+    for name, urls in candidates.items():
+        if not urls:
+            continue
+        source_report = report["sources"][name]
+        ids = record_documents(
+            state[name], name, source_report["endpoint"], urls,
+            observed_metadata[name], report["checked_at"],
+        )
+        source_report["observed_document_count"] = len(ids)
+        source_report["new_document_ids"] = [
+            ids[url] for url in source_report["document_candidates"]
+        ]
     report["coverage"] = summarize_coverage(report["sources"])
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp")
     temp.write_text(json.dumps(state,indent=2,ensure_ascii=False))
     temp.replace(path)
     print(json.dumps(report,indent=2,ensure_ascii=False))
-if __name__=="__main__": run()
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--document-id", metavar="URL", help="print the shared ID for a document URL")
+    args = parser.parse_args()
+    if args.document_id is None:
+        run()
+    else:
+        try:
+            print(document_id(args.document_id))
+        except ValueError as exc:
+            parser.error(str(exc))

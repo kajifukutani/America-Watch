@@ -24,3 +24,20 @@ verified hash, unchanged bytes, changed bytes, and errors. A failed check keeps
 the last verified hash. Large files and candidates deferred to later runs are
 outside the current comparison. The byte comparison can detect metadata-only
 changes, and does not assess whether a change is newsworthy.
+
+## Shared document records
+
+The data branch stores each agency's observed document candidates in its
+`documents` map in `document_hunter/state.json`. The map key is `url-sha256:`
+followed by the lowercase hex SHA-256 of the UTF-8 canonical document URL.
+Use the same ID across agencies and tools when they refer to the same canonical
+URL. The record's separate `content_hash` represents the latest verified bytes.
+A landing page and a separately addressed file have distinct URL identities.
+
+Run `python3 document_hunter/monitor.py --document-id 'https://example.gov/report.pdf'`
+to look up an ID offline. The scan also includes IDs in hash checks and lists
+IDs for newly discovered candidates. Existing timestamps and hashes are reused
+when candidates appear in a scan. A missing publication date stays null until
+a source supplies it. Importance starts null, editorial verification starts
+`unverified`, and publication status starts `unpublished`. A verified byte
+change resets editorial verification and preserves publication history.

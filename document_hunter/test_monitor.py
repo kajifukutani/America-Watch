@@ -1,5 +1,5 @@
 import unittest
-from monitor import record_links, scan, summarize_coverage
+from monitor import document_id, record_documents, record_links, scan, summarize_coverage
 
 class HistoryTests(unittest.TestCase):
     def test_baseline_and_reappearance(self):
@@ -59,6 +59,43 @@ class HistoryTests(unittest.TestCase):
                 self.assertEqual(report["coverage"]["status"], "FAIL")
             finally:
                 os.chdir(old)
+
+class DocumentRecordTests(unittest.TestCase):
+    def test_id_is_shared_by_url_aliases_and_preserves_query_identity(self):
+        url = "https://example.gov/report.pdf"
+        self.assertEqual(document_id(url), document_id("https://EXAMPLE.gov:443/report.pdf#page=2"))
+        self.assertNotEqual(document_id(url + "?version=1"), document_id(url + "?version=2"))
+        with self.assertRaises(ValueError):
+            document_id("https://example.com/report.pdf")
+
+    def test_record_carries_metadata_and_legacy_history_between_endpoints(self):
+        url = "https://example.gov/report.pdf"
+        state = {}
+        record_links(state, "A", "rss", [url], "1")
+        record_links(state, "A", "api", [url], "2")
+        source = state["A"]
+        source["document_hashes"] = {url: {"sha256": "old-digest"}}
+        ids = record_documents(source, "A", "api", {url}, {
+            url: {"title": "Audit", "published_at": "2026-12-02"},
+        }, "2")
+        record = source["documents"][ids[url]]
+        self.assertEqual(record["first_seen_at"], "1")
+        self.assertEqual(record["last_seen_at"], "2")
+        self.assertEqual(record["content_hash"], "old-digest")
+        self.assertEqual(record["verification_status"], "unverified")
+        record.update(verification_status="verified", publication_status="published")
+        record_documents(source, "A", "rss", {url}, {}, "3")
+        self.assertEqual(record["verification_status"], "verified")
+        source["document_hashes"][url]["sha256"] = "new-digest"
+        record_documents(source, "A", "rss", {url}, {}, "4")
+        self.assertEqual(len(source["documents"]), 1)
+        self.assertEqual(record["title"], "Audit")
+        self.assertEqual(record["published_at"], "2026-12-02")
+        self.assertEqual(record["source_url"], "rss")
+        self.assertEqual(record["content_hash"], "new-digest")
+        self.assertEqual(record["verification_status"], "unverified")
+        self.assertEqual(record["publication_status"], "published")
+
 
 class StructuredSourceTests(unittest.TestCase):
     def test_rss_uses_item_links_and_keeps_missing_publication_date_unknown(self):
@@ -180,7 +217,7 @@ class DocumentHashTests(unittest.TestCase):
         source_url = "https://example.gov/list"
         document_url = "https://example.gov/a.pdf"
         state = {}
-        record_links(state, "A", source_url, [document_url], "earlier")
+        record_links(state, "A", source_url, [document_url], "2026-12-01T00:00:00+00:00")
         with (
             patch.object(monitor, "SOURCES", {"A": source_url}),
             patch.object(monitor, "scan", return_value=([document_url], {})),
@@ -198,6 +235,12 @@ class DocumentHashTests(unittest.TestCase):
         self.assertEqual(report["document_checks"]["checks"][0]["status"], "baseline")
         updated = json.loads(save.call_args.args[0])
         self.assertEqual(updated["A"]["document_hashes"][document_url]["sha256"], "test-hash")
+        identifier = document_id(document_url)
+        self.assertEqual(report["document_checks"]["checks"][0]["document_id"], identifier)
+        record = updated["A"]["documents"][identifier]
+        self.assertEqual(record["content_hash"], "test-hash")
+        self.assertEqual(record["first_seen_at"], "2026-12-01T00:00:00+00:00")
+        self.assertIsNone(record["published_at"])
 
     def test_rotation_and_hash_history_survive_fetch_failure(self):
         from unittest.mock import patch
