@@ -171,6 +171,34 @@ class DocumentHashTests(unittest.TestCase):
                 request, None, 302, "Found", {}, "https://example.com/a.pdf"
             )
 
+    def test_run_checks_known_documents_even_without_new_links(self):
+        import json
+        from pathlib import Path
+        from unittest.mock import patch
+        import monitor
+
+        source_url = "https://example.gov/list"
+        document_url = "https://example.gov/a.pdf"
+        state = {}
+        record_links(state, "A", source_url, [document_url], "earlier")
+        with (
+            patch.object(monitor, "SOURCES", {"A": source_url}),
+            patch.object(monitor, "scan", return_value=([document_url], {})),
+            patch.object(monitor, "document_hash", return_value="test-hash"),
+            patch.object(Path, "exists", return_value=True),
+            patch.object(Path, "read_text", return_value=json.dumps(state)),
+            patch.object(Path, "mkdir"),
+            patch.object(Path, "write_text") as save,
+            patch.object(Path, "replace"),
+            patch("builtins.print") as output,
+        ):
+            monitor.run()
+        report = json.loads(output.call_args.args[0])
+        self.assertEqual(report["sources"]["A"]["new_links"], [])
+        self.assertEqual(report["document_checks"]["checks"][0]["status"], "baseline")
+        updated = json.loads(save.call_args.args[0])
+        self.assertEqual(updated["A"]["document_hashes"][document_url]["sha256"], "test-hash")
+
     def test_rotation_and_hash_history_survive_fetch_failure(self):
         from unittest.mock import patch
         import monitor

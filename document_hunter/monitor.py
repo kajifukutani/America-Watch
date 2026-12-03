@@ -317,6 +317,10 @@ def run():
             }
             continue
         baseline, added = record_links(state, name, endpoint, links, report["checked_at"])
+        candidates[name] = {
+            link for link in links
+            if has_document_suffix(link) or entries.get(link, {}).get("is_document")
+        }
         report["sources"][name] = {
             "status": "baseline" if baseline else "ok",
             "endpoint": endpoint,
