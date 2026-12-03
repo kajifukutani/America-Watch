@@ -7,6 +7,9 @@ import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
 CDC_MMWR_URL = "https://www.cdc.gov/mmwr/"
+CDC_MMWR_PUBMED_URL = (
+    "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date"
+)
 
 PRIMARY_SOURCES = {
  "CDC":CDC_MMWR_URL,
@@ -86,7 +89,7 @@ class Links(HTMLParser):
                            in_navigation, is_document))
 
 
-FALLBACKS = {"SEC": ["https://www.sec.gov/news/pressreleases.rss"], "HHS": ["https://www.hhs.gov/rss/news.xml"], "State Department": ["https://www.state.gov/rss-feed/press-releases/feed/"], "Oversight.gov": ["https://www.oversight.gov/rss.xml"],"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
+FALLBACKS = {"CDC": [CDC_MMWR_PUBMED_URL], "SEC": ["https://www.sec.gov/news/pressreleases.rss"], "HHS": ["https://www.hhs.gov/rss/news.xml"], "State Department": ["https://www.state.gov/rss-feed/press-releases/feed/"], "Oversight.gov": ["https://www.oversight.gov/rss.xml"],"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
 
 def government_url(base, href):
     try:
@@ -219,6 +222,14 @@ def scan(url):
         for href, title, in_navigation, is_document in parser.items:
             link = government_url(base, href)
             if not link or link == page_url:
+                continue
+            if url == CDC_MMWR_PUBMED_URL:
+                parts = urllib.parse.urlsplit(link)
+                if title and parts.netloc == "pubmed.ncbi.nlm.nih.gov" and re.fullmatch(
+                    r"/[0-9]+/", parts.path
+                ):
+                    items.append({"url": link, "title": title, "published_at": None,
+                                  "is_report": True})
                 continue
             if url == CDC_MMWR_URL:
                 link = cdc_mmwr_report_url(link)
