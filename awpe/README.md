@@ -64,4 +64,4 @@ python3 -m unittest discover -s awpe -p 'test_*.py' -v
 - 公開中の `articles.json` と独立記事HTML4件が基準コミットの内容と一致した。
 - 初回の開発ジョブでは、Bufferのポリシー名が公式例と異なり、30日枠の判定に失敗した。ポリシーの定義に含まれる秒数（2,592,000秒）で判定するよう修正し、模擬テスト18件と、実APIの認証・対象・履歴・30日枠の検証が成功した。本番処理ジョブはスキップされた。 [GitHub Actions実行結果](https://github.com/kajifukutani/America-Watch/actions/runs/47219199034)
 
-本番切替はレビュー後に行う。 `AWPE_ENABLED` と `AWPE_LEGACY_DISABLED` は既定で未設定。 `main` 上でのみ `initialize` を一度実行して台帳を作成する。手動モード `check-pages` を `main` で実行し、Pagesの明示ビルドが完了することを確認する。このモードは記事の反映とBuffer投稿を行わない。旧定期タスクの投稿ルートを停止し、Bufferに残る旧予約を確認する。そのうえで両変数を `true` に設定して新規の確認済み記事1件で導入を確認する。停止時は `AWPE_ENABLED` を `false` にする。停止前にBufferが受理した投稿はBufferで確認する。
+本番切替はレビュー後に行う。 `awpe/config.json` の `production_enabled` と `legacy_publish_disabled` は切替前に両方 `false` とする。 `main` 上でのみ `initialize` を一度実行して台帳を作成する。手動モード `check-pages` を `main` で実行し、Pagesの明示ビルドが完了することを確認する。このモードは記事の反映とBuffer投稿を行わない。旧定期タスクの投稿ルートを停止し、Bufferに残る旧予約を確認する。そのうえで両設定を `true` にするPRをマージし、新規の確認済み記事1件で初回配信を確認する。停止時は `production_enabled` を `false` に戻す。リポジトリ変数を操作できる管理者は `AWPE_ENABLED=false` でも停止できる。停止前にBufferが受理した投稿はBufferで確認する。
