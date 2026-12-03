@@ -6,6 +6,8 @@ import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+NARA_UAP_URL = "https://www.archives.gov/research/topics/uaps/rg-615"
+
 CDC_MMWR_URL = "https://www.cdc.gov/mmwr/"
 CDC_MMWR_PUBMED_URL = (
     "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date"
@@ -16,6 +18,7 @@ PRIMARY_SOURCES = {
  "FBI Vault":"https://vault.fbi.gov/recently-added",
  "CIA Reading Room":"https://www.cia.gov/readingroom/",
  "National Archives":"https://www.archives.gov/press/press-releases",
+ "National Archives (UAP)":NARA_UAP_URL,
  "SEC":"https://www.sec.gov/newsroom/press-releases",
  "GAO":"https://www.gao.gov/reports-testimonies",
  "DOJ":"https://www.justice.gov/news",
@@ -222,6 +225,15 @@ def scan(url):
         for href, title, in_navigation, is_document in parser.items:
             link = government_url(base, href)
             if not link or link == page_url:
+                continue
+            if url == NARA_UAP_URL:
+                parts = urllib.parse.urlsplit(link)
+                if parts.netloc == "catalog.archives.gov" and re.fullmatch(r"/id/[0-9]+/?", parts.path):
+                    link = urllib.parse.urlunsplit(parts._replace(path=parts.path.rstrip("/"), query=""))
+                    if title and title.startswith("National Archives Identifier"):
+                        title = None
+                    items.append({"url": link, "title": title, "published_at": None,
+                                  "is_report": True})
                 continue
             if url == CDC_MMWR_PUBMED_URL:
                 parts = urllib.parse.urlsplit(link)
