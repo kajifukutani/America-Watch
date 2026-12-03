@@ -437,6 +437,15 @@ class Engine:
                 self.record(record, status, "buffer_history_incomplete", 3600)
 
 
+def production_enabled(config, env):
+    return (
+        env.get("AWPE_MODE") == "run"
+        and env.get("AWPE_ENABLED") != "false"
+        and config.get("production_enabled") is True
+        and config.get("legacy_publish_disabled") is True
+    )
+
+
 def main():
     root = Path.cwd()
     config = json.loads((root / "awpe/config.json").read_text(encoding="utf-8"))
@@ -453,8 +462,7 @@ def main():
             if os.environ.get("AWPE_MODE") == "initialize":
                 initialize(root, state, config)
                 return
-            if (os.environ.get("AWPE_MODE") != "run" or os.environ.get("AWPE_ENABLED") != "true"
-                    or os.environ.get("AWPE_LEGACY_DISABLED") != "true"):
+            if not production_enabled(config, os.environ):
                 alert("AWPE HOLD (production disabled)")
                 return
             checkout_ref(root, state, config["ledger_ref"])

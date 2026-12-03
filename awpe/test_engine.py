@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 from awpe.articles import ArticleError, JST, digest, read_submission, verify_public
 from awpe.buffer import Buffer, BufferError, read_policies, retry_after
-from awpe.engine import Engine, Ledger, git, initial_ledger, initialize, jst_date, post_text, stage_publication, write_json
+from awpe.engine import Engine, Ledger, git, initial_ledger, initialize, jst_date, post_text, production_enabled, stage_publication, write_json
 
 
 CONFIG = json.loads(Path("awpe/config.json").read_text(encoding="utf-8"))
@@ -229,6 +229,19 @@ class EngineTest(unittest.TestCase):
         (folder / "article.html").write_bytes(content.replace(BASE.encode(), b"https://wrong.example/"))
         with self.assertRaisesRegex(ArticleError, "invalid_social_metadata"):
             read_submission(folder, CONFIG, jst_date(START))
+
+
+class CutoverTest(unittest.TestCase):
+    def test_production_requires_both_reviewed_flags_and_honors_emergency_stop(self):
+        env = {"AWPE_MODE": "run"}
+        flags = {"production_enabled": True, "legacy_publish_disabled": True}
+        self.assertTrue(production_enabled(flags, env))
+        self.assertFalse(production_enabled(flags, env | {"AWPE_ENABLED": "false"}))
+        self.assertFalse(production_enabled(flags, {"AWPE_MODE": "check-pages"}))
+        for key in flags:
+            with self.subTest(key=key):
+                self.assertFalse(production_enabled(flags | {key: False}, env))
+                self.assertFalse(production_enabled(flags | {key: "true"}, env))
 
 
 class BufferTest(unittest.TestCase):

@@ -1,4 +1,6 @@
 {
+  "production_enabled": false,
+  "legacy_publish_disabled": false,
   "base_url": "https://kajifukutani.github.io/America-Watch/",
   "site_name": "America Watch",
   "twitter_site": "@watch_americaJP",
