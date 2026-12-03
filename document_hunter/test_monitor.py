@@ -132,6 +132,70 @@ class HTMLSourceTests(unittest.TestCase):
         self.assertTrue(entries[base + "/files/9"]["is_document"])
 
 
+class DocumentHashTests(unittest.TestCase):
+    def test_stream_hash_rejects_oversize_partial_and_html_responses(self):
+        from hashlib import sha256
+        from io import BytesIO
+        from unittest.mock import MagicMock, patch
+        import monitor
+
+        pdf = b"%PDF-1.7\nexample"
+        for body, length, status, expected in (
+            (pdf, str(len(pdf)), 200, sha256(pdf).hexdigest()),
+            (pdf, str(len(pdf) + 1), 200, "incomplete"),
+            (pdf, str(monitor.MAX_DOCUMENT_BYTES + 1), 200, "size limit"),
+            (pdf, None, 206, "partial"),
+            (b"<html>blocked</html>", None, 200, "signature"),
+            (pdf + bytes(monitor.MAX_DOCUMENT_BYTES), None, 200, "size limit"),
+        ):
+            with self.subTest(length=length, status=status, expected=expected):
+                response = MagicMock()
+                response.status = status
+                response.headers = {"Content-Length": length}
+                response.read1.side_effect = BytesIO(body).read
+                with patch("urllib.request.build_opener") as opener:
+                    opener.return_value.open.return_value.__enter__.return_value = response
+                    if expected == sha256(pdf).hexdigest():
+                        self.assertEqual(monitor.document_hash("https://example.gov/a.pdf"), expected)
+                    else:
+                        with self.assertRaisesRegex(ValueError, expected):
+                            monitor.document_hash("https://example.gov/a.pdf")
+
+    def test_external_document_redirect_is_rejected(self):
+        from urllib.request import Request
+        from monitor import GovernmentRedirect
+
+        request = Request("https://example.gov/a.pdf")
+        with self.assertRaisesRegex(ValueError, "leaves HTTPS government domains"):
+            GovernmentRedirect().redirect_request(
+                request, None, 302, "Found", {}, "https://example.com/a.pdf"
+            )
+
+    def test_rotation_and_hash_history_survive_fetch_failure(self):
+        from unittest.mock import patch
+        import monitor
+
+        state = {"A": {"endpoints": {}}}
+        a = "https://example.gov/a.pdf"
+        b = "https://example.gov/b.pdf"
+        candidates = {"A": {a, b}}
+        with patch.object(monitor, "MAX_DOCUMENT_CHECKS", 1), patch.object(
+            monitor, "document_hash", side_effect=["first", "other", OSError("offline"),
+                                                   "other", "updated"]
+        ):
+            statuses = []
+            for stamp in ("1", "2", "3", "4", "5"):
+                result = monitor.check_documents(state, candidates, stamp)
+                statuses.append(result["checks"][0]["status"])
+                self.assertEqual(result["deferred"], 1)
+                if stamp == "3":
+                    self.assertEqual(state["A"]["document_hashes"][a]["sha256"], "first")
+                    self.assertEqual(state["A"]["document_hashes"][a]["last_verified_at"], "1")
+            self.assertEqual(statuses, ["baseline", "baseline", "error", "unchanged", "changed"])
+            self.assertEqual(result["checks"][0]["previous_sha256"], "first")
+            self.assertEqual(state["A"]["document_hashes"][a]["sha256"], "updated")
+
+
 class CoverageTests(unittest.TestCase):
     def test_partial_coverage(self):
         coverage = summarize_coverage({

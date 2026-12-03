@@ -1,4 +1,5 @@
 import http.client
+import time
 import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -192,6 +193,85 @@ def record_links(state, name, endpoint, links, now):
         seen[url] = {"first_seen": first_seen, "last_seen": now}
     return baseline, added
 
+MAX_DOCUMENT_BYTES = 5_000_000
+MAX_DOCUMENT_CHECKS = 12
+DOCUMENT_TIMEOUT = 5
+
+
+class GovernmentRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not government_url(req.full_url, newurl):
+            raise ValueError("document redirect leaves HTTPS government domains")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def document_hash(url):
+    if not government_url("", url):
+        raise ValueError("unsupported document URL")
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "AmericaWatchDocumentHunter/0.1 (public document monitoring)",
+        "Accept-Encoding": "identity",
+    })
+    opener = urllib.request.build_opener(GovernmentRedirect())
+    deadline = time.monotonic() + DOCUMENT_TIMEOUT
+    digest = hashlib.sha256()
+    size = 0
+    prefix = bytearray()
+    with opener.open(request, timeout=DOCUMENT_TIMEOUT) as response:
+        if (response.status != 200 or response.headers.get("Content-Range")
+                or response.headers.get("Content-Encoding", "identity").lower() != "identity"):
+            raise ValueError("document response is partial or encoded")
+        length = response.headers.get("Content-Length")
+        expected = int(length) if length is not None else None
+        if expected is not None and not 0 < expected <= MAX_DOCUMENT_BYTES:
+            raise ValueError("document exceeds size limit or is empty")
+        while True:
+            if time.monotonic() >= deadline:
+                raise TimeoutError("document download exceeded time budget")
+            chunk = response.read1(min(65_536, MAX_DOCUMENT_BYTES - size + 1))
+            if not chunk:
+                break
+            size += len(chunk)
+            if size > MAX_DOCUMENT_BYTES:
+                raise ValueError("document exceeds size limit")
+            digest.update(chunk)
+            prefix.extend(chunk[:max(0, 5 - len(prefix))])
+        if expected is not None and size != expected:
+            raise ValueError("incomplete document")
+    if not prefix.startswith((b"%PDF-", b"PK\x03\x04", b"PK\x05\x06")):
+        raise ValueError("response does not have a PDF or ZIP signature")
+    return digest.hexdigest()
+
+
+def check_documents(state, candidates, now):
+    pending = []
+    for name, urls in candidates.items():
+        for url in urls:
+            previous = state[name].get("document_hashes", {}).get(url, {})
+            pending.append((previous.get("last_attempt_at", ""), name, url))
+
+    checks = []
+    for _, name, url in sorted(pending)[:MAX_DOCUMENT_CHECKS]:
+        history = state[name].setdefault("document_hashes", {})
+        record = history.setdefault(url, {})
+        record["last_attempt_at"] = now
+        check = {"agency": name, "url": url}
+        try:
+            current = document_hash(url)
+        except (OSError, ValueError, http.client.HTTPException) as exc:
+            checks.append({**check, "status": "error", "error": str(exc)})
+            continue
+
+        previous = record.get("sha256")
+        status = "baseline"
+        if previous is not None:
+            status = "unchanged" if previous == current else "changed"
+        record.update(sha256=current, last_verified_at=now)
+        checks.append({**check, "status": status, "sha256": current,
+                       "previous_sha256": previous})
+    return {"checks": checks, "deferred": len(pending) - len(checks)}
+
+
 def summarize_coverage(sources):
     failed = [name for name, result in sources.items() if result["status"] == "error"]
     total = len(sources)
@@ -213,6 +293,7 @@ def run():
     path=pathlib.Path("document_hunter/state.json")
     state=json.loads(path.read_text()) if path.exists() else {}
     report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":{}}
+    candidates = {}
     for name, url in SOURCES.items():
         previous_success = max(
             (record["last_seen"]
@@ -245,11 +326,9 @@ def run():
             "link_count": len(links),
             "new_entry_metadata": {url: entries[url] for url in added if url in entries},
             "new_links": added,
-            "document_candidates": [
-                url for url in added
-                if has_document_suffix(url) or entries.get(url, {}).get("is_document")
-            ],
+            "document_candidates": [url for url in added if url in candidates[name]],
         }
+    report["document_checks"] = check_documents(state, candidates, report["checked_at"])
     report["coverage"] = summarize_coverage(report["sources"])
     path.parent.mkdir(parents=True,exist_ok=True)
     temp=path.with_suffix(".tmp")
