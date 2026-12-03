@@ -54,3 +54,15 @@ when candidates appear in a scan. A missing publication date stays null until
 a source supplies it. Importance starts null, editorial verification starts
 `unverified`, and publication status starts `unpublished`. A verified byte
 change resets editorial verification and preserves publication history.
+
+## Complementary monitoring
+
+Each completed scan saves `document_hunter/coverage.json` on the data branch in
+the same commit as `state.json`. Use `checked_at` and
+`coverage.follow_up_sources` to prioritize official sources that need a
+complementary check. The per-agency coverage entries identify acquisition
+failures and the last successful scan. Coverage reflects link extraction.
+Treat a missing snapshot or one older than two hours as stale while running an
+hourly schedule. During development, a stale snapshot is expected between runs.
+Use the persisted document IDs to reconcile candidates. Write-back from ChatGPT
+and editorial publication are outside this handoff.

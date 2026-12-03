@@ -32,14 +32,34 @@ jobs:
           python3 -m py_compile document_hunter/monitor.py
           python3 document_hunter/monitor.py > report.json
           cat report.json
+      - name: Prepare coverage for complementary monitoring
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("report.json").read_text())
+          fields = {"status", "endpoint", "error", "prior_errors",
+                    "previous_success_at", "last_success_at"}
+          snapshot = {
+              "checked_at": report["checked_at"],
+              "coverage": report["coverage"],
+              "sources": {
+                  name: {key: value for key, value in source.items() if key in fields}
+                  for name, source in report["sources"].items()
+              },
+          }
+          Path("coverage.json").write_text(json.dumps(snapshot, indent=2) + "\n")
+          PYTHON
       - name: Persist dedicated history
         run: |
           git worktree add --detach "$RUNNER_TEMP/hunter-data" FETCH_HEAD
           cp document_hunter/state.json "$RUNNER_TEMP/hunter-data/document_hunter/state.json"
+          cp coverage.json "$RUNNER_TEMP/hunter-data/document_hunter/coverage.json"
           cd "$RUNNER_TEMP/hunter-data"
           git config user.name "document-hunter[bot]"
           git config user.email "document-hunter[bot]@users.noreply.github.com"
-          git add document_hunter/state.json
+          git add document_hunter/state.json document_hunter/coverage.json
           if ! git diff --cached --quiet; then
             git commit -m "Update monitoring history"
             git push origin HEAD:refs/heads/data/document-hunter
