@@ -28,7 +28,7 @@ class Links(HTMLParser):
             href=dict(attrs).get("href")
             if href: self.links.add(href)
 
-FALLBACKS = {"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
+FALLBACKS = {"SEC": ["https://www.sec.gov/news/pressreleases.rss"], "HHS": ["https://www.hhs.gov/rss/news.xml"], "State Department": ["https://www.state.gov/rss-feed/press-releases/feed/"], "Oversight.gov": ["https://www.oversight.gov/rss.xml"],"DOJ": ["https://www.justice.gov/opa/press-release/rss", "https://www.justice.gov/api/v1/press_releases.json"], "GAO": ["https://www.gao.gov/rss/reports.xml"]}
 
 def scan(url):
     req=urllib.request.Request(url,headers={"User-Agent":"AmericaWatchDocumentHunter/0.1 (public document monitoring)"})
