@@ -66,3 +66,9 @@ Treat a missing snapshot or one older than two hours as stale while running an
 hourly schedule. During development, a stale snapshot is expected between runs.
 Use the persisted document IDs to reconcile candidates. Write-back from ChatGPT
 and editorial publication are outside this handoff.
+
+The scheduled workflow uses `--primary-only` to scan the nine established
+sources: White House, House Oversight, GAO, DOJ, Federal Register, FBI Vault,
+CIA Reading Room, National Archives, and SEC. The other endpoints remain
+available for development scans without the option. The coverage snapshot lists
+sources outside the scheduled scope separately from acquisition failures.

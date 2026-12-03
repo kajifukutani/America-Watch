@@ -5,22 +5,26 @@ import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
-SOURCES = {
+PRIMARY_SOURCES = {
  "FBI Vault":"https://vault.fbi.gov/recently-added",
  "CIA Reading Room":"https://www.cia.gov/readingroom/",
  "National Archives":"https://www.archives.gov/press/press-releases",
- "Oversight.gov":"https://www.oversight.gov/reports",
- "USASpending":"https://www.usaspending.gov/",
- "Congress.gov":"https://www.congress.gov/",
  "SEC":"https://www.sec.gov/newsroom/press-releases",
- "HHS":"https://www.hhs.gov/press-room/index.html",
- "State Department":"https://www.state.gov/press-releases/",
- "USAID":"https://www.usaid.gov/",
  "GAO":"https://www.gao.gov/reports-testimonies",
  "DOJ":"https://www.justice.gov/news",
  "Federal Register":"https://www.federalregister.gov/api/v1/documents.json?per_page=100&order=newest",
  "House Oversight":"https://oversight.house.gov/",
  "White House":"https://www.whitehouse.gov/briefings-statements/",
+}
+
+SOURCES = {
+    **PRIMARY_SOURCES,
+ "Oversight.gov":"https://www.oversight.gov/reports",
+ "USASpending":"https://www.usaspending.gov/",
+ "Congress.gov":"https://www.congress.gov/",
+ "HHS":"https://www.hhs.gov/press-room/index.html",
+ "State Department":"https://www.state.gov/press-releases/",
+ "USAID":"https://www.usaid.gov/",
 }
 
 
@@ -344,13 +348,16 @@ def summarize_coverage(sources):
     }
 
 
-def run():
+def run(sources=None):
+    if sources is None:
+        sources = SOURCES
     path=pathlib.Path("document_hunter/state.json")
     state=json.loads(path.read_text()) if path.exists() else {}
     report={"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":{}}
     candidates = {}
     observed_metadata = {}
-    for name, url in SOURCES.items():
+    report["out_of_scope_sources"] = sorted(set(SOURCES) - set(sources))
+    for name, url in sources.items():
         previous_success = max(
             (record["last_seen"]
              for records in state.get(name, {}).get("endpoints", {}).values()
@@ -411,9 +418,10 @@ def run():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--document-id", metavar="URL", help="print the shared ID for a document URL")
+    parser.add_argument("--primary-only", action="store_true", help="scan the nine established sources")
     args = parser.parse_args()
     if args.document_id is None:
-        run()
+        run(PRIMARY_SOURCES if args.primary_only else SOURCES)
     else:
         try:
             print(document_id(args.document_id))
