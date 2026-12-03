@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 -m unittest discover -s document_hunter -p "test_*.py"
           python3 -m py_compile document_hunter/monitor.py
-          python3 document_hunter/monitor.py > report.json
+          python3 document_hunter/monitor.py --primary-only > report.json
           cat report.json
       - name: Prepare coverage for complementary monitoring
         run: |
@@ -44,6 +44,7 @@ jobs:
           snapshot = {
               "checked_at": report["checked_at"],
               "coverage": report["coverage"],
+              "out_of_scope_sources": report["out_of_scope_sources"],
               "sources": {
                   name: {key: value for key, value in source.items() if key in fields}
                   for name, source in report["sources"].items()
