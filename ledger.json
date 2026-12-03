@@ -22,5 +22,22 @@
     1796338394
   ],
   "attempts": [],
-  "queue_errors": {}
+  "queue_errors": {},
+  "policies": {
+    "15m": {
+      "remaining": 149,
+      "until": 1796339295,
+      "30_day": false
+    },
+    "24h": {
+      "remaining": 588,
+      "until": 1796423043,
+      "30_day": false
+    },
+    "30d": {
+      "remaining": 940,
+      "until": 1798619715,
+      "30_day": true
+    }
+  }
 }
