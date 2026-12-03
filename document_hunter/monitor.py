@@ -1,11 +1,15 @@
 import argparse
 import http.client
+import re
 import time
 import json, hashlib, urllib.request, urllib.parse, datetime, pathlib
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 
+CDC_MMWR_URL = "https://www.cdc.gov/mmwr/"
+
 PRIMARY_SOURCES = {
+ "CDC":CDC_MMWR_URL,
  "FBI Vault":"https://vault.fbi.gov/recently-added",
  "CIA Reading Room":"https://www.cia.gov/readingroom/",
  "National Archives":"https://www.archives.gov/press/press-releases",
@@ -151,6 +155,16 @@ def record_documents(source, agency, endpoint, urls, entries, now):
     return ids
 
 
+def cdc_mmwr_report_url(url):
+    parts = urllib.parse.urlsplit(url)
+    if parts.netloc != "www.cdc.gov" or not re.fullmatch(
+        r"/mmwr/volumes/\d+/(wr|rr|ss|su)/[a-z]+[0-9]+[a-z][0-9]+\.html?", parts.path
+    ):
+        return None
+    query = "&".join(part for part in parts.query.split("&") if part.split("=", 1)[0] != "s_cid")
+    return urllib.parse.urlunsplit(parts._replace(query=query))
+
+
 def feed_items(root):
     for item in root.iter():
         if item.tag.rsplit("}", 1)[-1] not in ("item", "entry"):
@@ -205,6 +219,12 @@ def scan(url):
         for href, title, in_navigation, is_document in parser.items:
             link = government_url(base, href)
             if not link or link == page_url:
+                continue
+            if url == CDC_MMWR_URL:
+                link = cdc_mmwr_report_url(link)
+                if link:
+                    items.append({"url": link, "title": title, "published_at": None,
+                                  "is_report": True})
                 continue
             is_document = is_document or has_document_suffix(link)
             if in_navigation and not is_document:
@@ -398,6 +418,9 @@ def run(sources=None):
         }
     report["document_checks"] = check_documents(state, candidates, report["checked_at"])
     for name, urls in candidates.items():
+        urls = urls | {
+            url for url, metadata in observed_metadata[name].items() if metadata.get("is_report")
+        }
         if not urls:
             continue
         source_report = report["sources"][name]
@@ -407,7 +430,7 @@ def run(sources=None):
         )
         source_report["observed_document_count"] = len(ids)
         source_report["new_document_ids"] = [
-            ids[url] for url in source_report["document_candidates"]
+            ids[url] for url in source_report["new_links"] if url in ids
         ]
     report["coverage"] = summarize_coverage(report["sources"])
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -418,7 +441,7 @@ def run(sources=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--document-id", metavar="URL", help="print the shared ID for a document URL")
-    parser.add_argument("--primary-only", action="store_true", help="scan the nine established sources")
+    parser.add_argument("--primary-only", action="store_true", help="scan the sources selected for hourly monitoring")
     args = parser.parse_args()
     if args.document_id is None:
         run(PRIMARY_SOURCES if args.primary_only else SOURCES)

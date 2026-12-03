@@ -67,8 +67,12 @@ hourly schedule. During development, a stale snapshot is expected between runs.
 Use the persisted document IDs to reconcile candidates. Write-back from ChatGPT
 and editorial publication are outside this handoff.
 
-The scheduled workflow uses `--primary-only` to scan the nine established
+The scheduled workflow uses `--primary-only` to scan ten
 sources: White House, House Oversight, GAO, DOJ, Federal Register, FBI Vault,
-CIA Reading Room, National Archives, and SEC. The other endpoints remain
+CIA Reading Room, National Archives, SEC, and CDC. The other endpoints remain
 available for development scans without the option. The coverage snapshot lists
 sources outside the scheduled scope separately from acquisition failures.
+
+CDC monitoring uses the current MMWR publication page. Only report article
+links are tracked. The site’s `s_cid` campaign parameter is ignored for those
+links, and the publication date is left unknown until the source is checked.
