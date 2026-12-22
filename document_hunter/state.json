@@ -44,49 +44,49 @@
         },
         "https://delivery.fbi.gov/subscribe?utm_source=Email%20Icon%20-%20fbi.gov&utm_medium=Email%20Icon%20-%20fbi.gov&utm_campaign=Email%20Alerts%20Campaign&utm_term=email-alerts&utm_content=Email%20icon%20that%27s%20in%20the%20header%20toolbar%20on%20the%20fbi.gov%20website": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://fbijobs.gov/sites/default/files/2022-07/eeoc_policy.pdf": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://foia.fbi.gov/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/about-vault": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/browse-files?sortFilter=title_asc": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/explanation-of-exemptions": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/fdps-1/@@search-fdps": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/proactive-disclosure": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://vault.fbi.gov/search": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
     "document_hashes": {
       "https://fbijobs.gov/sites/default/files/2022-07/eeoc_policy.pdf": {
-        "last_attempt_at": "2026-12-21T02:11:16.867789+00:00"
+        "last_attempt_at": "2026-12-22T22:01:37.397757+00:00"
       }
     },
     "documents": {
@@ -103,7 +103,7 @@
         "publication_status": "unpublished",
         "source_url": "https://vault.fbi.gov/recently-added",
         "first_seen_at": "2026-12-03T05:32:50.331112+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   },
@@ -120,67 +120,67 @@
         },
         "https://www.cia.gov/readingroom/advanced-search-view": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/aquiline": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/collapse-communism-eastern-europe-30-year-legacy": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/currentcentral-intelligence-bulletin": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/currentcentral-intelligence-bulletin?page=150": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/nixon-collection": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/collection/presidents-daily-brief-1961-1969": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/fees-and-waivers-foia": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/foia_request": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/frequently-asked-questions": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/images/NC2.jpg": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/images/NC4.jpg": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/search-help": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/search/node": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/search/site": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.cia.gov/readingroom/what-electronic-reading-room": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -458,51 +458,51 @@
         },
         "https://www.archives.gov/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/citizen-archivist": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/contact": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/2025": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/2025/nr25-13": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/2025/nr25-14": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/2026/nr26-1": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/2026/nr26-2": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/2026/nr26-3": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/nr26-4": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.archives.gov/press/press-releases/nr26-5": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -584,103 +584,103 @@
         },
         "https://www.sec.gov/newsroom/press-releases/2026-113-sec-announces-enforcement-annual-results-fiscal-year-2026": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-114-sec-proposes-executive-director-compensation-disclosure-reforms": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-115-sec-eight-entities-used-fake-crypto-asset-trading-platforms-steal-more-37-million-us-investors": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-116-sec-charges-indianapolis-based-backward-hat-capital-its-co-founders-560-million-dollar-offering": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-117-sec-issues-proposal-restructure-consolidated-audit-trail": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-118-sec-investor-advisory-committee-host-dec-3-virtual-meeting": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-119-sec-charges-morgan-stanley-entities-security-based-swap-reporting-violations": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-120-sec-publishes-guidance-regarding-proxy-voting-responsibilities-investment-advisers": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-121-sec-charges-freedom-holding-corp-ceo-timur-turlov-fraud": {
           "first_seen": "2026-12-04T15:59:26.031800+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-122-sec-charges-nasdaq-failure-comply-listing-rule-its-review-microcap-ipo-applications": {
           "first_seen": "2026-12-04T15:59:26.031800+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-123-sec-charges-co-founders-former-cfo-tennessee-based-whiskey-company-uncle-nearest-fraudulently": {
           "first_seen": "2026-12-07T22:56:06.244243+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-124-sec-charges-recently-extradited-russian-national-40-million-fake-cd-investment-scheme": {
           "first_seen": "2026-12-07T22:56:06.244243+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-125-sec-charges-26-individuals-8-foreign-us-based-entities-ongoing-cross-border-effort-protect-american": {
           "first_seen": "2026-12-08T20:35:20.451602+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets": {
           "first_seen": "2026-12-08T20:35:20.451602+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-127-sec-proposes-amendments-modernize-investment-adviser-recordkeeping-rule-address-channel": {
           "first_seen": "2026-12-11T03:33:44.240081+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-128-sec-publishes-staff-report-capital-raising-dynamics": {
           "first_seen": "2026-12-11T20:58:30.716440+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-129-sec-appoints-steven-d-laughton-second-term-pcaob": {
           "first_seen": "2026-12-11T20:58:30.716440+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-130-sec-seeks-candidates-membership-investor-advisory-committee": {
           "first_seen": "2026-12-11T20:58:30.716440+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-131-sec-proposes-amendments-reduce-burdens-streamline-reporting-securities-loans-short-positions": {
           "first_seen": "2026-12-12T11:11:25.891816+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-132-sec-approves-2027-pcaob-budget-accounting-support-fee": {
           "first_seen": "2026-12-15T05:14:51.075976+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-133-sec-hosts-examinations-summit-cftc-finra-nfa": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-134-sec-charges-investment-adviser-rtw-repeat-beneficial-ownership-reporting-violations-during-contested": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-135-sec-publishes-updated-market-statistics-highlighting-increases-proceeds-raised-ipo-follow-offerings": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-136-sec-rescinds-regulation-nms-rules-611-610e": {
           "first_seen": "2026-12-19T02:15:30.730503+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.sec.gov/newsroom/press-releases/2026-137-sec-charges-broad-street-capital-markets-its-ceo-head-trader-srn-advisors-its-co-founders-68-million": {
           "first_seen": "2026-12-21T19:02:46.638592+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -962,103 +962,103 @@
         },
         "https://www.gao.gov/products/gao-27-107715": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-107761": {
           "first_seen": "2026-12-17T16:38:19.715307+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-107838": {
           "first_seen": "2026-12-17T16:38:19.715307+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-107916": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108001": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108024": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108107": {
           "first_seen": "2026-12-17T16:38:19.715307+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108109": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108210": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108424": {
           "first_seen": "2026-12-17T16:38:19.715307+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108512": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108600": {
           "first_seen": "2026-12-17T16:38:19.715307+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108624": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108626": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108684": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108729": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108791": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108816": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108826": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-108921": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-109006": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-109030": {
           "first_seen": "2026-12-21T19:02:46.638592+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-109353": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-109418": {
           "first_seen": "2026-12-21T19:02:46.638592+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.gao.gov/products/gao-27-109568": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -1068,83 +1068,83 @@
       "https://www.justice.gov/api/v1/press_releases.json": {
         "https://www.justice.gov/archives/opa/pr/chicago-advertising-firm-pays-united-states-155-million-settle-overbilling-allegations-army": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/columbus-ohio-accountant-sentenced-120-months-fraud": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/court-orders-sacramento-employer-timely-pay-withholding-and-unemployment-taxes": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/department-justice-seeks-recover-approximately-3-million-illegal-proceeds-foreign-bribe": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/former-chief-operating-officer-pleads-guilty-132-million-scheme-defraud-clients-funds": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/former-executive-california-valve-company-pleads-guilty-bribing-foreign-government-officials": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/former-south-carolina-highway-patrol-trooper-pleads-guilty-civil-rights-violation": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/justice-department-seeks-injunction-against-new-black-panther-party": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/medical-clinic-owner-pleads-guilty-role-53-million-medicare-fraud-scheme": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/oklahoma-pipeline-company-pay-penalty-jet-fuel-spill": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/president-s-corporate-fraud-task-force-adds-six-new-member-agencies": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/retired-army-major-pleads-guilty-bribery-schemeinvolving-department-defense-contracts-kuwait": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/roy-belfast-jr-aka-chuckie-taylor-sentenced-torture-charges": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/settlement-clears-way-continued-funding-new-jersey-superfund-cleanup": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/settlement-reached-virginia-stream-and-stormwater-case": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/statement-attorney-general-michael-b-mukasey-death-former-attorney-general-griffin-bell": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/three-staten-island-ny-men-indicted-federal-hate-crime-conspiracy-charges": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/two-former-oregon-residents-now-residing-arizona-indicted-obstructing-irs-investigation-and": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/tyson-foods-pleads-guilty-and-agrees-pay-fine-osha-violation-led-worker-death": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/archives/opa/pr/us-district-court-judge-charged-superseding-indictment-aggravated-sexual-abuse-and-abusive": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -38890,63 +38890,63 @@
         },
         "https://oversight.house.gov/about/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/all": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/blog/icymi-house-oversight-is-living-up-to-its-reputation-as-the-committee-that-never-sleeps/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/landing/the-biden-autopen-presidency/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/burchett-opens-hearing-on-eliminating-fraud-in-sba-programs/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/chairman-comer-applauds-passage-of-the-good-act-bipartisan-government-transparency-legislation/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/hearing-wrap-up-congress-must-address-and-eliminate-fraud-within-the-small-business-administration/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/hearing-wrap-up-congress-should-assess-the-accuracy-of-the-historical-record-of-senator-kennedys-assassination/": {
           "first_seen": "2026-12-16T22:13:36.802925+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/house-oversight-and-science-committees-release-investigative-findings-on-politicization-of-national-academies-climate-reports/": {
           "first_seen": "2026-12-22T16:51:06.930482+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/luna-opens-hearing-on-reviewing-the-historical-record-of-the-assassination-of-senator-robert-f-kennedy/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/report/restoring-america-through-oversight-119th-congress-wins-from-the-house-oversight-committee/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/report/the-biden-autopen-presidency-decline-delusion-and-deception-in-the-white-house/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/whistle": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/wp-content/uploads/2025/01/119th-Committee-Rules.pdf": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
@@ -38964,14 +38964,14 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/",
         "first_seen_at": "2026-12-03T05:32:50.331112+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     },
     "document_hashes": {
       "https://oversight.house.gov/wp-content/uploads/2025/01/119th-Committee-Rules.pdf": {
-        "last_attempt_at": "2026-12-21T02:11:16.867789+00:00",
+        "last_attempt_at": "2026-12-22T22:01:37.397757+00:00",
         "sha256": "2e79d6d99b7056107e3003766f232c52f9976d6426e8dfddf00430c7e76ba256",
-        "last_verified_at": "2026-12-21T02:11:16.867789+00:00"
+        "last_verified_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   },
@@ -39456,87 +39456,87 @@
         },
         "https://www.whitehouse.gov/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/about-the-white-house/the-white-house/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/administration/donald-j-trump/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/administration/jd-vance/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/app": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/": {
           "first_seen": "2026-12-17T09:56:47.800159+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-and-iaea-partner-to-advance-nuclear-technology-education-for-peaceful-purposes/": {
           "first_seen": "2026-12-15T05:14:51.075976+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-delivers-a-year-of-historic-firsts-and-lasting-impact/": {
           "first_seen": "2026-12-22T01:29:17.517052+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trump-secures-historic-legislative-victory-as-fostering-the-future-act-becomes-federal-law/": {
           "first_seen": "2026-12-16T13:30:32.176441+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/first-lady-melania-trumps-fostering-the-future-togethers-g20-leaders-summit-features-private-sector-tech-companies-google-zoom-intel/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-an-agreement-between-the-united-states-of-america-and-the-socialist-republic-of-viet-nam-on-reciprocal-fair-and-balanced-trade/": {
           "first_seen": "2026-12-15T05:14:51.075976+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/joint-statement-on-framework-for-united-states-colombia-agreement-on-reciprocal-trade/": {
           "first_seen": "2026-12-17T02:30:29.239926+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-bill-of-rights-day/": {
           "first_seen": "2026-12-16T01:21:07.990073+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-the-seventh-birthday-of-the-united-states-space-force/": {
           "first_seen": "2026-12-21T02:11:16.867789+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/briefings-statements/2026/12/presidential-message-on-wright-brothers-day-cae2/": {
           "first_seen": "2026-12-18T18:58:05.884185+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/freedom250/story-of-america/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/greathealthcare/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/investments/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/releases/2026/01/365-wins-in-365-days-president-trumps-return-marks-new-era-of-success-prosperity/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/videos/president-donald-j-trumps-first-year-in-office/": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.whitehouse.gov/wire": {
           "first_seen": "2026-12-03T05:32:50.331112+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     }
@@ -39586,43 +39586,43 @@
         },
         "https://pubmed.ncbi.nlm.nih.gov/43131148/": {
           "first_seen": "2026-12-04T06:47:07.297658+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43131149/": {
           "first_seen": "2026-12-04T06:47:07.297658+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43131258/": {
           "first_seen": "2026-12-04T06:47:07.297658+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43165460/": {
           "first_seen": "2026-12-11T03:33:44.240081+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43165461/": {
           "first_seen": "2026-12-11T03:33:44.240081+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43165473/": {
           "first_seen": "2026-12-11T03:33:44.240081+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43165479/": {
           "first_seen": "2026-12-11T03:33:44.240081+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43204460/": {
           "first_seen": "2026-12-18T00:47:39.033748+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43204514/": {
           "first_seen": "2026-12-18T00:47:39.033748+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://pubmed.ncbi.nlm.nih.gov/43204517/": {
           "first_seen": "2026-12-18T00:47:39.033748+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
@@ -39790,7 +39790,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-04T06:47:07.297658+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:4393135ddc2a1357da11375ac0b6cec06e2d83ae31cdf97cd1b864951a786f70": {
         "document_id": "url-sha256:4393135ddc2a1357da11375ac0b6cec06e2d83ae31cdf97cd1b864951a786f70",
@@ -39805,7 +39805,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-04T06:47:07.297658+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:3f8b8757d2cd29f518647b97e2a230c4db562b807b293359bf441831951dfbcb": {
         "document_id": "url-sha256:3f8b8757d2cd29f518647b97e2a230c4db562b807b293359bf441831951dfbcb",
@@ -39820,7 +39820,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-04T06:47:07.297658+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:686999921882e17da95afdf6f222bc53b807aac993fcfb4d601b9edae558f7b0": {
         "document_id": "url-sha256:686999921882e17da95afdf6f222bc53b807aac993fcfb4d601b9edae558f7b0",
@@ -39835,7 +39835,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-11T03:33:44.240081+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:ae4c9f326de3afb243466cdadcc47789aae67fe0a0eb8bdf87e6e6c1dd6753ab": {
         "document_id": "url-sha256:ae4c9f326de3afb243466cdadcc47789aae67fe0a0eb8bdf87e6e6c1dd6753ab",
@@ -39850,7 +39850,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-11T03:33:44.240081+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:edc9023c45ca1e71338b283b671afab4df7045611a58c26915549ee143c181cc": {
         "document_id": "url-sha256:edc9023c45ca1e71338b283b671afab4df7045611a58c26915549ee143c181cc",
@@ -39865,7 +39865,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-11T03:33:44.240081+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:1f17372cf660bd2ffe1b8ed5a50e69a04eb3c80e8516a087fcbf864d97dd7182": {
         "document_id": "url-sha256:1f17372cf660bd2ffe1b8ed5a50e69a04eb3c80e8516a087fcbf864d97dd7182",
@@ -39880,7 +39880,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-11T03:33:44.240081+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:8d5d76c7256ad4a679235c3010b66a71633d6093525b493320d7199eee768a61": {
         "document_id": "url-sha256:8d5d76c7256ad4a679235c3010b66a71633d6093525b493320d7199eee768a61",
@@ -39895,7 +39895,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-18T00:47:39.033748+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:8d4a13d69effd17829904935a1db6b9a65ae48faa6100f4899382d654a153cb2": {
         "document_id": "url-sha256:8d4a13d69effd17829904935a1db6b9a65ae48faa6100f4899382d654a153cb2",
@@ -39910,7 +39910,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-18T00:47:39.033748+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:a007093983b07b9f7a570527bf44919c463f670ed7158dba148edd25c4cda80a": {
         "document_id": "url-sha256:a007093983b07b9f7a570527bf44919c463f670ed7158dba148edd25c4cda80a",
@@ -39925,7 +39925,7 @@
         "publication_status": "unpublished",
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=%22MMWR+Morb+Mortal+Wkly+Rep%22%5Bjour%5D&sort=date",
         "first_seen_at": "2026-12-18T00:47:39.033748+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   },
@@ -39934,39 +39934,43 @@
       "https://www.archives.gov/research/topics/uaps/rg-615": {
         "https://catalog.archives.gov/id/488808322": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/493468575": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/493468579": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/493468580": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/580103959": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/580705010": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/608806625": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/656595571": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
+        },
+        "https://catalog.archives.gov/id/659965038": {
+          "first_seen": "2026-12-22T22:01:37.397757+00:00",
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://catalog.archives.gov/id/665701604": {
           "first_seen": "2026-12-03T07:47:56.114863+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
@@ -39984,7 +39988,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:7e08751e701e3e8e7c63814323c4ec7cbe128b22b94d978ab419a3e2ab0a5e49": {
         "document_id": "url-sha256:7e08751e701e3e8e7c63814323c4ec7cbe128b22b94d978ab419a3e2ab0a5e49",
@@ -39999,7 +40003,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:71837846350c1567380bd720aed96facc6ede6193b71d7692354959fe21fd8dd": {
         "document_id": "url-sha256:71837846350c1567380bd720aed96facc6ede6193b71d7692354959fe21fd8dd",
@@ -40014,7 +40018,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:75ff6132d943a9aa5adbc2a7ff4f54efbef2cf7e4bc049c9e2b1f8b2412309e5": {
         "document_id": "url-sha256:75ff6132d943a9aa5adbc2a7ff4f54efbef2cf7e4bc049c9e2b1f8b2412309e5",
@@ -40029,7 +40033,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:d93f23e8cd8ab92263db8fb4af2ed11a5e52ceb7b65f16b1eb32ab8c218cd53e": {
         "document_id": "url-sha256:d93f23e8cd8ab92263db8fb4af2ed11a5e52ceb7b65f16b1eb32ab8c218cd53e",
@@ -40044,7 +40048,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:eadc5ec34a47c6b97617cd582f2fcaebb696511229dcbb6653216156996be8d0": {
         "document_id": "url-sha256:eadc5ec34a47c6b97617cd582f2fcaebb696511229dcbb6653216156996be8d0",
@@ -40059,7 +40063,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:d033b35206152248ac9e6b4603802cf7e27fd1855e765b38424b72deb29e131f": {
         "document_id": "url-sha256:d033b35206152248ac9e6b4603802cf7e27fd1855e765b38424b72deb29e131f",
@@ -40074,7 +40078,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:14622f63e068275ae656b33d9fb68aba5b19595b0d9d832b1fc777ee0bc281c7": {
         "document_id": "url-sha256:14622f63e068275ae656b33d9fb68aba5b19595b0d9d832b1fc777ee0bc281c7",
@@ -40089,7 +40093,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:1852e8f6c0a5b147243742501a9769aa939d150c6fb8163b36ab82cf17fc77b7": {
         "document_id": "url-sha256:1852e8f6c0a5b147243742501a9769aa939d150c6fb8163b36ab82cf17fc77b7",
@@ -40104,7 +40108,22 @@
         "publication_status": "unpublished",
         "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
         "first_seen_at": "2026-12-03T07:47:56.114863+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
+      },
+      "url-sha256:a672967c26b32e7babc5c258fec2fdee0a6d29517e51c25d55c6a91be75f10f0": {
+        "document_id": "url-sha256:a672967c26b32e7babc5c258fec2fdee0a6d29517e51c25d55c6a91be75f10f0",
+        "agency": "National Archives (UAP)",
+        "document_url": "https://catalog.archives.gov/id/659965038",
+        "title": null,
+        "published_at": null,
+        "document_type": null,
+        "content_hash": null,
+        "importance": null,
+        "verification_status": "unverified",
+        "publication_status": "unpublished",
+        "source_url": "https://www.archives.gov/research/topics/uaps/rg-615",
+        "first_seen_at": "2026-12-22T22:01:37.397757+00:00",
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   },
@@ -40113,75 +40132,75 @@
       "https://www.justice.gov/epstein/doj-disclosures": {
         "https://www.justice.gov/epstein/doj-disclosures/data-set-1-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-10-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-11-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-12-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-2-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-3-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-4-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-5-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-6-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-7-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-8-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/epstein/doj-disclosures/data-set-9-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/letter-to-congress.pdf": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/opa/media/1434851/dl": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/opa/media/1434856/dl": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://www.justice.gov/opa/pr/department-justice-publishes-35-million-responsive-pages-compliance-epstein-files": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
     "document_hashes": {
       "https://www.justice.gov/letter-to-congress.pdf": {
-        "last_attempt_at": "2026-12-21T02:11:16.867789+00:00",
+        "last_attempt_at": "2026-12-22T22:01:37.397757+00:00",
         "sha256": "40e4fd583cd30e927da99ccf822abb1196408243e053034a314fdcbc08b05206",
-        "last_verified_at": "2026-12-21T02:11:16.867789+00:00"
+        "last_verified_at": "2026-12-22T22:01:37.397757+00:00"
       }
     },
     "documents": {
@@ -40198,7 +40217,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:88a831abe55e0b0204461472bfa289033344a8b45454e31b3ce18451520d3833": {
         "document_id": "url-sha256:88a831abe55e0b0204461472bfa289033344a8b45454e31b3ce18451520d3833",
@@ -40213,7 +40232,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:af9ddf09c026d2bf3b8c5bc6dbcf6b94bdabe1d60cb897a79312b90c4cd66e2d": {
         "document_id": "url-sha256:af9ddf09c026d2bf3b8c5bc6dbcf6b94bdabe1d60cb897a79312b90c4cd66e2d",
@@ -40228,7 +40247,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:74c25ec723dc73f1fec01c5c93e0a11beee1bbe2c495f86707333778e8d60508": {
         "document_id": "url-sha256:74c25ec723dc73f1fec01c5c93e0a11beee1bbe2c495f86707333778e8d60508",
@@ -40243,7 +40262,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:01145dc05d568f13ba673bf9a0eff92e3a9154334a3b2f57d3a54f3eb1600f21": {
         "document_id": "url-sha256:01145dc05d568f13ba673bf9a0eff92e3a9154334a3b2f57d3a54f3eb1600f21",
@@ -40258,7 +40277,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:2bd15ded3012a1b4f0352cbe963067cce30630a2a0391eec771eeb55053f826e": {
         "document_id": "url-sha256:2bd15ded3012a1b4f0352cbe963067cce30630a2a0391eec771eeb55053f826e",
@@ -40273,7 +40292,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:01423bfca0039968a6ebb9c8d74bb18fccaabc3407302656c6d4a47fcff6f582": {
         "document_id": "url-sha256:01423bfca0039968a6ebb9c8d74bb18fccaabc3407302656c6d4a47fcff6f582",
@@ -40288,7 +40307,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:6ec410110e5a5e5ae121f3d862322bac18b819ac2f9aea92fd471debc56145fa": {
         "document_id": "url-sha256:6ec410110e5a5e5ae121f3d862322bac18b819ac2f9aea92fd471debc56145fa",
@@ -40303,7 +40322,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:fedc55c8411585ef1d45fe1f7b875a6f07be8dabbe10719060119fe12be36771": {
         "document_id": "url-sha256:fedc55c8411585ef1d45fe1f7b875a6f07be8dabbe10719060119fe12be36771",
@@ -40318,7 +40337,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:1f11e3e76b7237bc55b791db5f12456c904d0ca9e68b92671e84161c0998c711": {
         "document_id": "url-sha256:1f11e3e76b7237bc55b791db5f12456c904d0ca9e68b92671e84161c0998c711",
@@ -40333,7 +40352,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:a0201c6ec4a79a22f816a50a3b72b2a5e56232bbb66246e943a63d1bf801614c": {
         "document_id": "url-sha256:a0201c6ec4a79a22f816a50a3b72b2a5e56232bbb66246e943a63d1bf801614c",
@@ -40348,7 +40367,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:82a6f31175be33848b08248fcabb44dda4cf9b23baea6bbd9d2dc46508fe45b6": {
         "document_id": "url-sha256:82a6f31175be33848b08248fcabb44dda4cf9b23baea6bbd9d2dc46508fe45b6",
@@ -40363,7 +40382,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:0c708c66f03bda269f2b2a4abf0177b698343b5f88e2f1b3bbe6bc4b8d079a60": {
         "document_id": "url-sha256:0c708c66f03bda269f2b2a4abf0177b698343b5f88e2f1b3bbe6bc4b8d079a60",
@@ -40378,7 +40397,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:f261a3286a7e5ce2ed291a7afe3178e437c2665c91288fc1ce647977c41e91a4": {
         "document_id": "url-sha256:f261a3286a7e5ce2ed291a7afe3178e437c2665c91288fc1ce647977c41e91a4",
@@ -40393,7 +40412,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:d69dfc69ef5fd13afc29d39550884e77bbb8d1ae882602263f207e663d546d2b": {
         "document_id": "url-sha256:d69dfc69ef5fd13afc29d39550884e77bbb8d1ae882602263f207e663d546d2b",
@@ -40408,7 +40427,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:37ee3dec62be35fc97fc151b484632a719015326b430aceb9acce8982c1c7d43": {
         "document_id": "url-sha256:37ee3dec62be35fc97fc151b484632a719015326b430aceb9acce8982c1c7d43",
@@ -40423,7 +40442,7 @@
         "publication_status": "unpublished",
         "source_url": "https://www.justice.gov/epstein/doj-disclosures",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   },
@@ -40432,43 +40451,43 @@
       "https://oversight.house.gov/?s=Epstein": {
         "https://oversight.house.gov/release/chairman-comer-announces-markup-of-resolution-to-hold-leon-black-in-contempt-of-congress/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/chairman-comer-introduces-the-survivors-voice-protection-act/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/chairman-comer-issues-statement-on-leon-black-not-appearing-for-deposition/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/chairman-comer-statement-on-leon-black-being-found-in-contempt-of-congress/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/chairman-comer-touts-oversight-committee-wins-during-the-119th-congress/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/house-oversight-committee-releases-report-on-the-federal-governments-mishandling-of-epstein-and-maxwell-criminal-investigations/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/oversight-committee-releases-jes-staley-transcript/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/oversight-committee-releases-kathryn-ruemmler-transcript/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/release/oversight-committee-republicans-and-democrats-hold-leon-black-in-contempt-for-defying-lawful-subpoenas/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         },
         "https://oversight.house.gov/report/a-review-of-the-federal-governments-mishandling-of-the-jeffrey-epstein-and-ghislaine-maxwell-criminal-investigations/": {
           "first_seen": "2026-12-03T07:56:07.610141+00:00",
-          "last_seen": "2026-12-22T16:51:06.930482+00:00"
+          "last_seen": "2026-12-22T22:01:37.397757+00:00"
         }
       }
     },
@@ -40486,7 +40505,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:3503189bbe0c10bf9ba1c2ed69691eb23f1b5a359ffd7e57776bec4071fefbb2": {
         "document_id": "url-sha256:3503189bbe0c10bf9ba1c2ed69691eb23f1b5a359ffd7e57776bec4071fefbb2",
@@ -40501,7 +40520,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:b1d10f5046fd77968e6595b2b2b94d7ca96e13516fac0b4890b9ac42dc2af941": {
         "document_id": "url-sha256:b1d10f5046fd77968e6595b2b2b94d7ca96e13516fac0b4890b9ac42dc2af941",
@@ -40516,7 +40535,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:4b3063b264c56e1444fb8263dc2df135c12eb460b95ba330e5eb2277dc3bc4bf": {
         "document_id": "url-sha256:4b3063b264c56e1444fb8263dc2df135c12eb460b95ba330e5eb2277dc3bc4bf",
@@ -40531,7 +40550,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:9b8c5cc03b46b86a0db6660ab2160fa5c23ba2199316c8feb2fce87dc82da7d3": {
         "document_id": "url-sha256:9b8c5cc03b46b86a0db6660ab2160fa5c23ba2199316c8feb2fce87dc82da7d3",
@@ -40546,7 +40565,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:95e3774dadd0cd430f3b3d0691089434b9e9263798b85d3fdba47d4e8de6febd": {
         "document_id": "url-sha256:95e3774dadd0cd430f3b3d0691089434b9e9263798b85d3fdba47d4e8de6febd",
@@ -40561,7 +40580,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:aa1494d90dd31e42afd718356560cd3473fe0f191e98dc0f0fb517c452bc7539": {
         "document_id": "url-sha256:aa1494d90dd31e42afd718356560cd3473fe0f191e98dc0f0fb517c452bc7539",
@@ -40576,7 +40595,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:c8711993c33ef83dc66919e72cfb8cee3fb95efefed662eb728f88e307eab444": {
         "document_id": "url-sha256:c8711993c33ef83dc66919e72cfb8cee3fb95efefed662eb728f88e307eab444",
@@ -40591,7 +40610,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:0935f144acbe9fc9e46eb5c7ed6142c30efd9b7f8f19c5892af8fabda404ce9f": {
         "document_id": "url-sha256:0935f144acbe9fc9e46eb5c7ed6142c30efd9b7f8f19c5892af8fabda404ce9f",
@@ -40606,7 +40625,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       },
       "url-sha256:ec13fd83a73a2bd992a42fad2ad2552f7bd23448d5fc89584c0af5e04d6f3641": {
         "document_id": "url-sha256:ec13fd83a73a2bd992a42fad2ad2552f7bd23448d5fc89584c0af5e04d6f3641",
@@ -40621,7 +40640,7 @@
         "publication_status": "unpublished",
         "source_url": "https://oversight.house.gov/?s=Epstein",
         "first_seen_at": "2026-12-03T07:56:07.610141+00:00",
-        "last_seen_at": "2026-12-22T16:51:06.930482+00:00"
+        "last_seen_at": "2026-12-22T22:01:37.397757+00:00"
       }
     }
   }
